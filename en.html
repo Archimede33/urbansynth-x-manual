@@ -6,27 +6,28 @@
   <title>UrbanSynth X V3.5 — Official User Manual | Urban Audio Music</title>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0e1626;
-      --surface-2: #142036;
-      --wood-dark: #2c160b;
-      --wood-mid: #4e2814;
-      --wood-light: #7a4222;
+      --bg: #05070d;
+      --panel: #0b101d;
+      --panel-2: #11192d;
+      --wood-dark: #2a150b;
+      --wood-mid: #4d2613;
+      --wood-edge: #7a4222;
       --cyan: #00e5ff;
-      --magenta: #f43f8e;
-      --amber: #ff9800;
+      --magenta: #ff2a9d;
+      --gold: #ffb800;
       --green: #22e56b;
-      --text: #eef4ff;
-      --muted: #9bb0d1;
-      --border: rgba(0, 229, 255, 0.22);
+      --text: #e6eefc;
+      --muted: #8ea0c2;
+      --border: #1b2845;
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: radial-gradient(circle at top right, rgba(244, 63, 142, 0.08), transparent 40%),
-                  radial-gradient(circle at top left, rgba(0, 229, 255, 0.10), transparent 45%),
-                  var(--bg);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(255, 42, 157, 0.08), transparent 38%),
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.10), transparent 42%),
+        var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.65;
@@ -37,8 +38,8 @@
       top: 0;
       z-index: 100;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.88);
-      border-bottom: 2px solid var(--wood-light);
+      background: rgba(5, 7, 13, 0.9);
+      border-bottom: 2px solid var(--wood-edge);
       padding: 12px 24px;
       display: flex;
       flex-wrap: wrap;
@@ -47,24 +48,25 @@
       gap: 12px;
     }
     .brand-wrap { display: flex; align-items: center; gap: 12px; }
-    .brand-badge {
-      background: linear-gradient(135deg, var(--wood-mid), var(--wood-dark));
-      border: 1px solid var(--amber);
-      color: var(--amber);
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 0.85rem;
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, var(--wood-mid), var(--wood-dark));
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.18);
     }
     .brand-title { font-weight: 700; font-size: 1rem; color: var(--text); }
     .brand-sub { font-size: 0.78rem; color: var(--cyan); }
     .lang-switch {
       display: inline-flex;
-      border: 1px solid rgba(0, 229, 255, 0.4);
+      border: 1px solid rgba(0, 229, 255, 0.45);
       border-radius: 8px;
       overflow: hidden;
-      background: var(--surface);
+      background: var(--panel);
     }
     .lang-switch a {
       padding: 7px 14px;
@@ -77,15 +79,15 @@
       background: linear-gradient(90deg, var(--cyan), #0099cc);
       color: #041018;
     }
-    .container { max-width: 1060px; margin: 0 auto; padding: 28px 20px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 28px 20px; }
     .hero {
-      background: linear-gradient(145deg, var(--surface), #090f1c);
+      background: linear-gradient(145deg, var(--panel), #070b14);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--amber);
+      border-top: 4px solid var(--gold);
       border-radius: 14px;
-      padding: 32px 28px;
+      padding: 30px 26px;
       box-shadow: var(--shadow);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .hero-kicker {
       display: inline-block;
@@ -97,21 +99,47 @@
       margin-bottom: 8px;
     }
     .hero h1 {
-      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-size: clamp(1.7rem, 3.5vw, 2.45rem);
       line-height: 1.2;
       margin-bottom: 12px;
       color: #ffffff;
     }
-    .hero p { color: var(--muted); font-size: 1rem; max-width: 820px; }
+    .hero p { color: var(--muted); font-size: 1rem; max-width: 840px; margin-bottom: 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: linear-gradient(90deg, var(--cyan), #00a8d6);
+      color: #041018;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--panel-2);
+      color: var(--gold);
+      border: 1px solid rgba(255, 184, 0, 0.45);
+    }
     .toc {
-      background: var(--surface);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px 24px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
     .toc h2 {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--cyan);
@@ -126,27 +154,35 @@
     .toc-grid a { color: var(--text); text-decoration: none; font-size: 0.92rem; display: block; padding: 4px 0; }
     .toc-grid a:hover { color: var(--cyan); text-decoration: underline; }
     section.doc-section {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--panel);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 28px 26px;
-      margin-bottom: 26px;
+      padding: 26px 24px;
+      margin-bottom: 24px;
       box-shadow: var(--shadow);
     }
     section.doc-section h2 {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       color: var(--cyan);
       border-bottom: 1px solid rgba(0, 229, 255, 0.2);
       padding-bottom: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    section.doc-section h3 { font-size: 1.1rem; color: var(--amber); margin: 20px 0 10px; }
+    section.doc-section h3 { font-size: 1.08rem; color: var(--gold); margin: 20px 0 10px; }
     p { margin-bottom: 12px; }
     ul, ol { margin: 10px 0 16px 22px; }
     li { margin-bottom: 7px; }
+    code {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      color: var(--cyan);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
     .callout {
-      background: rgba(255, 152, 0, 0.08);
-      border-left: 4px solid var(--amber);
+      background: rgba(255, 184, 0, 0.08);
+      border-left: 4px solid var(--gold);
       border-radius: 8px;
       padding: 14px 18px;
       margin: 16px 0;
@@ -158,10 +194,10 @@
       margin: 16px 0;
     }
     .bank-card {
-      background: var(--surface-2);
+      background: var(--panel-2);
       border-radius: 10px;
       padding: 14px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
     .bank-card.analog { border-top: 3px solid #ff8800; }
     .bank-card.hybrid { border-top: 3px solid #00d8ff; }
@@ -169,54 +205,36 @@
     .bank-card.fm { border-top: 3px solid #22e56b; }
     .bank-card strong { display: block; font-size: 0.98rem; margin-bottom: 4px; }
     .bank-card span { font-size: 0.88rem; color: var(--muted); }
-    .sym-pair {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      align-items: center;
-      justify-items: center;
-      margin: 18px 0;
-      padding: 18px;
-      background: var(--surface-2);
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .fig-box {
-      margin: 16px 0;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-    }
-    .fig-box img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
-    .fig-caption { margin-top: 8px; font-size: 0.84rem; color: var(--muted); }
     .placeholder-note {
-      background: rgba(255, 152, 0, 0.12);
-      border: 1px dashed var(--amber);
-      color: #ffd599;
+      background: rgba(255, 184, 0, 0.1);
+      border: 1px dashed var(--gold);
+      color: #ffe099;
       padding: 10px 14px;
       border-radius: 8px;
       font-size: 0.9rem;
       margin: 12px 0;
     }
     footer.site-footer {
-      max-width: 1060px;
+      max-width: 1040px;
       margin: 30px auto 0;
       padding: 18px 20px;
       text-align: center;
       color: var(--muted);
       font-size: 0.86rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand-wrap">
-      <div class="brand-badge">URBAN SYNTH X V3.5</div>
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h3l2-6 4 12 3-6h6" />
+        </svg>
+      </div>
       <div>
-        <div class="brand-title">Official User Manual</div>
+        <div class="brand-title">UrbanSynth X V3.5 — User Manual</div>
         <div class="brand-sub">Urban Audio Music • macOS (VST3 / AU) • iPadOS &amp; iOS (Standalone / AUv3)</div>
       </div>
     </div>
@@ -231,9 +249,9 @@
       <div class="hero-kicker">Urban Audio Music • C++17 / JUCE 8.0.4</div>
       <h1>UrbanSynth X V3.5 — Complete Guide</h1>
       <p>32-voice hybrid polyphonic synthesizer combining a Dual-Layer engine (Sample Playback + PolyBLEP Oscillators), resonant 4-Pole filter, Modulation Matrix, 3-track 64-Step Live Sequencer, Urban Drum Lab 8, Urban Equalizer, Drum 8 Console, and Dual FX.</p>
-      <div class="fig-box">
-        <img src="assets/hero_urbansynth_x_3d.jpg" alt="UrbanSynth X — 32-voice tactile hybrid synthesis" />
-        <div class="fig-caption">UrbanSynth X — 32-voice tactile hybrid synthesis built for studio production and live performance.</div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="Manuale%20Utente%20UrbanSynth%20X%20V3.5%20(IT).pdf" target="_blank" rel="noopener">Open Manual PDF (IT)</a>
+        <a class="btn-secondary" href="index.html">Passa al Manuale Italiano</a>
       </div>
     </div>
 
@@ -256,33 +274,13 @@
       <p><strong>UrbanSynth X V3.5</strong> pairs sample playback (WAV, AIFF, MP3) with anti-aliased PolyBLEP digital oscillators on a unified C++17 / JUCE 8.0.4 codebase across macOS, iPadOS, and iOS.</p>
       <ul>
         <li><strong>Dual-Layer Engine (32 voices):</strong> two independent layers (<em>INST 1 Cyan</em> and <em>INST 2 Magenta</em>) plus combined <em>HYB</em> mode, each featuring Sample Playback, PolyBLEP oscillators with Hard Sync, 4-Pole filter, ADSR envelopes, and Modulation Matrix routing.</li>
-        <li><strong>3-Track 64-Step Live Sequencer:</strong> real-time sequencing for <em>TRK 1</em> (Inst 1), <em>TRK 2</em> (Inst 2), and <em>TRK 3</em> (Urban Drum 8), supporting up to 8 chained banks (<code>A–H</code>, 512 steps), <code>∞ GENERATE</code>, <code>DRAG MIDI</code> / <code>DRAG WAV</code> export, and instant rhythmic banks.</li>
+        <li><strong>3-Track 64-Step Live Sequencer:</strong> real-time sequencing for <em>TRK 1</em> (Inst 1), <em>TRK 2</em> (Inst 2), and <em>TRK 3</em> (Urban Drum 8), supporting up to 8 chained banks (<code>A–H</code>, 512 steps), <code>∞ GENERATE</code>, <code>DRAG MIDI</code> / <code>DRAG WAV</code> export, and dedicated rhythm banks.</li>
         <li><strong>Urban Drum Lab 8:</strong> 8-channel percussion rack (400 sounds, 73 real-time controls) paired with the 8-fader <strong>Drum 8 Console</strong> and dual-bus 6-band <strong>Urban Equalizer</strong> with tube stage.</li>
       </ul>
-      <div class="sym-pair">
-        <div class="fig-box" style="margin:0;">
-          <img src="assets/logo_urban_audio_music.jpg" alt="Urban Audio Music Logo" style="max-height:220px;" />
-          <div class="fig-caption">Urban Audio Music Official Logo</div>
-        </div>
-        <div class="fig-box" style="margin:0;">
-          <img src="assets/logo_urbansynth_x_3d.jpeg" alt="UrbanSynth X 3D App Icon" style="max-height:220px;" />
-          <div class="fig-caption">UrbanSynth X 3D Application Icon</div>
-        </div>
-      </div>
     </section>
 
     <section id="install" class="doc-section">
       <h2>2. Installation Notes</h2>
-      <div class="sym-pair">
-        <div class="fig-box" style="margin:0;">
-          <img src="assets/mac_installer_pkg.png" alt="macOS UrbanSynth X V3.5 Installer" style="max-height:170px;" />
-          <div class="fig-caption">macOS Installer Package (<code>.pkg</code>)</div>
-        </div>
-        <div class="fig-box" style="margin:0;">
-          <img src="assets/logo_urbansynth_x_3d.jpeg" alt="iPadOS and iOS App Icon" style="max-height:170px;" />
-          <div class="fig-caption">iPadOS &amp; iOS Standalone / AUv3 App</div>
-        </div>
-      </div>
       <h3>macOS (VST3 &amp; Audio Unit)</h3>
       <p>Run the macOS installer package (Universal Binary <code>arm64</code> + <code>x86_64</code>) to install <code>VST3</code> and <code>Audio Unit</code> plugins into standard system folders, then rescan plugins in your DAW.</p>
       <h3>iPadOS &amp; iOS (Standalone &amp; AUv3)</h3>
@@ -292,16 +290,6 @@
     <section id="nav" class="doc-section">
       <h2>3. Navigation, Zoom/Scroll Engine &amp; iPhone Tips</h2>
       <p>The right sidebar provides instant access to <code>PANIC</code>, <code>KEYS</code> (multi-stage keyboard or fullscreen on touch devices), <code>CYB</code> / <code>URB</code> (toggle between Cyber and Urban themes), <code>XY</code>, <code>SEQ</code>, <code>DRM</code>, and <code>MOD</code>, alongside the unified <strong>Zoom/Scroll Engine</strong>.</p>
-      <div class="sym-pair">
-        <div class="fig-box" style="margin:0;">
-          <img src="assets/sidebar_zoom_1x.png" alt="Sidebar at 1x zoom" style="max-height:340px;" />
-          <div class="fig-caption">Right sidebar in standard vertical scroll mode (1x Zoom)</div>
-        </div>
-        <div class="fig-box" style="margin:0;">
-          <img src="assets/sidebar_zoom_active.png" alt="Sidebar with 2D zoom active" style="max-height:340px;" />
-          <div class="fig-caption">Right sidebar with 2D Zoom/Scroll navigation active</div>
-        </div>
-      </div>
       <div class="callout">
         <h3>iPhone Usage Tips</h3>
         <ul>
@@ -310,61 +298,27 @@
           <li><strong>Urban Drum Lab 8 in portrait:</strong> rotate the iPhone to <strong>portrait orientation</strong> for a clear view of all 8 channels (<code>KICK</code>, <code>SNARE</code>, etc.), trigger the tempo-synced independent <strong>Arpeggiator (<code>ARP</code>)</strong> while playing keyboard leads over the sequencer, add warmth via <code>W</code>, and select or generate rhythmic banks per channel.</li>
         </ul>
       </div>
-      <div class="fig-box">
-        <img src="assets/iphone_layout_urban.jpg" alt="iPhone Urban layout" />
-        <div class="fig-caption">iPhone layout in Urban style with Sample Playback, keyboard, and Zoom/Scroll sidebar.</div>
-      </div>
-      <div class="fig-box">
-        <img src="assets/ipad_layout_cyber.jpg" alt="iPad Cyber layout" />
-        <div class="fig-caption">iPad layout in Cyber style with dual-layer rack and expressive controls.</div>
-      </div>
     </section>
 
     <section id="topbar" class="doc-section">
       <h2>4. Top Bar, Preset Browser &amp; Store</h2>
       <p>The top bar provides Sun/Moon theme switching, <em>Undo/Redo</em>, <code>MIDI MAP</code>, <code>CLEAR CC</code>, preset Save/Load/Delete, <code>BPM</code> readout, <code>&lt; / &gt;</code> navigation, resource meter, <strong>Store (Cart icon)</strong>, and <strong>Settings</strong>.</p>
-      <div class="fig-box">
-        <img src="assets/topbar_detail.png" alt="Top bar detail" />
-        <div class="fig-caption">Top bar with utility controls, preset selector, Store Cart, and Settings.</div>
-      </div>
-      <div class="fig-box">
-        <img src="assets/sample_playback_dual.jpg" alt="Sample Playback INST 1 and INST 2" />
-        <div class="fig-caption">Sample Playback (INST 1 Cyan and INST 2 Magenta) with <code>AIR/CLEAN</code>, <code>LEVEL</code>, <code>PITCH</code>, <code>TONE</code>, and <code>REV</code>.</div>
-      </div>
       <h3>Preset Browser &amp; Store</h3>
       <p>Includes <strong>18 factory banks</strong> (<code>01 COSMIC HORIZONS</code> → <code>18 VELVET GOLD</code>) plus <code>USER BANK</code>, featuring <strong>[XXX] factory presets</strong> <em>(placeholder pending final patch count)</em>, <code>NEW</code>, <code>RANDOM</code>, <code>RENAME</code>, <code>DELETE</code>, <code>COPY PRESET</code>, <code>PASTE PRESET</code>, and expansion access via the <strong>Cart</strong> icon.</p>
       <div class="placeholder-note">Factory preset count placeholder: replace <strong>[XXX]</strong> with the exact final preset count upon release.</div>
-      <div class="fig-box">
-        <img src="assets/preset_browser.jpg" alt="Preset Browser" />
-        <div class="fig-caption">Preset Browser showing 18 factory banks, <code>USER BANK</code>, and <code>COPY PRESET</code> / <code>PASTE PRESET</code>.</div>
-      </div>
     </section>
 
     <section id="synth" class="doc-section">
       <h2>5. Synthesis, Modulation Matrix &amp; 3D Analyzer</h2>
-      <p>Dual anti-aliased PolyBLEP oscillators, resonant 4-Pole filter with LFO, ADSR envelopes (<code>L1</code> / <code>L2</code> / <code>HYB</code>), <strong>Modulation Matrix (MOD)</strong> with dynamic sources and <code>BI-POLAR</code> depth, plus the interactive <strong>3D Analyzer</strong>.</p>
-      <div class="sym-pair">
-        <div class="fig-box" style="margin:0;">
-          <img src="assets/filter_l1_cyan.png" alt="4-Pole Filter Layer 1 Cyan" />
-          <div class="fig-caption">4-Pole Filter &amp; LFO — Layer 1 (Cyan)</div>
-        </div>
-        <div class="fig-box" style="margin:0;">
-          <img src="assets/filter_l2_magenta.png" alt="4-Pole Filter Layer 2 Magenta" />
-          <div class="fig-caption">4-Pole Filter &amp; LFO — Layer 2 (Magenta)</div>
-        </div>
-      </div>
-      <div class="fig-box">
-        <img src="assets/mod_matrix_cutoff.jpg" alt="Modulation Matrix on Cutoff" />
-        <div class="fig-caption">Modulation Matrix: sources (<code>Velocity</code>, <code>Key Track</code>, <code>Modwheel</code>, <code>Slider 1/2</code>, <code>Filter Env</code>, <code>Amp Env</code>, <code>LFO 1</code>, <code>Random</code>, <code>Pitch Wheel</code>) and live controls.</div>
-      </div>
-      <div class="fig-box">
-        <img src="assets/mod_matrix_lfo_modwheel.jpg" alt="LFO 1 routed to Modwheel" />
-        <div class="fig-caption">Active routing with <code>LFO 1</code>, <code>BI-POLAR</code> mode, percentage depth, and <code>Speed / Rate (Hz)</code>.</div>
-      </div>
-      <div class="fig-box">
-        <img src="assets/analyzer_vcf.jpg" alt="3D Analyzer 4-Pole VCF Response" />
-        <div class="fig-caption">Interactive 3D Analyzer.</div>
-      </div>
+      <p>Dual anti-aliased PolyBLEP oscillators, resonant 4-Pole filter with LFO, ADSR envelopes (<code>L1</code> / <code>L2</code> / <code>HYB</code>), <strong>Modulation Matrix (MOD)</strong>, and interactive <strong>3D Analyzer</strong>.</p>
+      <h3>Modulation Matrix (MOD) — On-the-Fly Dynamic Modulation</h3>
+      <p>Route any parameter or expressive control (such as <code>CUTOFF</code>, <code>PITCH</code>, <code>MOD WHEEL</code>, or <code>PIT</code>) to sources including <em>Velocity</em>, <em>Key Track</em>, <em>Modwheel</em>, <em>Slider 1/2</em>, <em>Filter Env</em>, <em>Amp Env</em>, <em>LFO 1</em>, <em>Random</em>, and <em>Pitch Wheel</em>, with unipolar or <strong>BI-POLAR</strong> depth, percentage amount, optional controller, and <code>Speed / Rate (Hz)</code>.</p>
+      <ol>
+        <li>Open <code>MOD</code> or touch/click the target knob or expressive control you want to modulate.</li>
+        <li>In <code>SOURCES</code>, pick the layer (<code>L1</code>, <code>L2</code>, <code>HYB</code>) and choose a source (such as <code>LFO 1</code> for animated wave motion).</li>
+        <li>Enable with <code>ENABLED</code>, toggle standard or <code>BI-POLAR</code> modulation, and adjust <code>Direct Amount</code> and <code>Speed / Rate (Hz)</code>.</li>
+        <li>Check <code>SUMMARY</code> for an overview of active routings or use <code>CLEAR ALL MODS</code> to reset.</li>
+      </ol>
     </section>
 
     <section id="seq-drum" class="doc-section">
@@ -376,50 +330,17 @@
         <div class="bank-card modular"><strong>MODULAR PERC</strong><span>Semi-modular percussion, gritty FM, and industrial.</span></div>
         <div class="bank-card fm"><strong>FM DRUMS</strong><span>Surgical transients for modern techno and electro.</span></div>
       </div>
-      <div class="fig-box">
-        <img src="assets/seq64_trk1.jpg" alt="64-Step Live Sequencer Track 1" />
-        <div class="fig-caption">64-Step Live Sequencer with <code>A–H (512)</code> banks, <code>DRUM LAB</code>, <code>LOCK</code>, and rhythm banks.</div>
-      </div>
-      <div class="fig-box">
-        <img src="assets/drum8_console_full.jpg" alt="Urban Drum Lab 8 Full Console" />
-        <div class="fig-caption">Urban Drum Lab 8 — 8 channels, 73 controls, Beat Roll, <code>ARP</code>, <code>W</code>, and Insert Drive.</div>
-      </div>
-      <div class="fig-box">
-        <img src="assets/xy_pad.jpg" alt="2D XY-Pad Performance" />
-        <div class="fig-caption">2D XY-Pad Performance with assignable X/Y axes, <code>SWAP X/Y</code>, and <code>CUT/RES</code>.</div>
-      </div>
+      <p>In <strong>Urban Drum Lab 8</strong> (8 channels, 73 controls, Beat Roll <code>1/8</code>–<code>1/64</code>, <code>HH CHOKE</code>, <code>MAP</code>/<code>DEL MAP</code>, <code>M</code>, <code>S</code>, tempo-synced independent <code>ARP</code> even while playing keyboard leads over the sequencer, <code>G+ACC</code>, <code>W</code>, and Insert Drive) you can shape every drum channel live.</p>
     </section>
 
     <section id="eq-fx" class="doc-section">
       <h2>7. Urban Equalizer, Drum 8 Console &amp; Dual FX</h2>
       <p>The zero-latency 6-band <strong>Urban Equalizer</strong> with tube stage (<code>TUBE</code>) switches between <code>BUS: INST</code> and <code>BUS: DRUM</code>, letting you drag directly inside <code>DRIFT</code>, <code>D-GLUE</code>, and <code>SC</code> for on-screen percentage adjustment, alongside the 8-fader <strong>Drum 8 Console</strong> (<code>LEVEL</code>, <code>WARM / TONE</code>, <code>PUNCH</code> with <code>M</code>/<code>S</code>) and <strong>Dual FX</strong> with <code>-0.2 dB</code> Master Limiter.</p>
-      <div class="sym-pair">
-        <div class="fig-box" style="margin:0;">
-          <img src="assets/urban_eq_drum.png" alt="Urban Equalizer on BUS DRUM" />
-          <div class="fig-caption">Urban Equalizer on <code>BUS: DRUM</code></div>
-        </div>
-        <div class="fig-box" style="margin:0;">
-          <img src="assets/urban_eq_inst.png" alt="Urban Equalizer on BUS INST" />
-          <div class="fig-caption">Urban Equalizer on <code>BUS: INST</code></div>
-        </div>
-      </div>
-      <div class="fig-box">
-        <img src="assets/drum8_faders_warm.png" alt="Drum 8 Console WARM / TONE mode" />
-        <div class="fig-caption">Drum 8 Console — 8 analog-style faders in <code>WARM / TONE</code> mode.</div>
-      </div>
-      <div class="fig-box">
-        <img src="assets/dual_fx_reverb.png" alt="Dual FX Hall Reverb" />
-        <div class="fig-caption">Dual FX with stereo LED meter and <code>-0.2 dB</code> Master Limiter.</div>
-      </div>
     </section>
 
     <section id="settings" class="doc-section">
       <h2>8. Settings, AUv3 &amp; Support</h2>
       <p>Full access to <code>ADVANCED</code>, <code>CONFIGURATION</code> (buffer size, sample rate, Ableton Link), <code>MIDI</code>, <code>SHARE</code>, <code>MANUAL</code>, and <code>ABOUT</code>, plus direct in-app <code>CONTACT US FOR HELP</code> and <code>VISIT STORE / RATE</code> buttons.</p>
-      <div class="fig-box">
-        <img src="assets/settings_about.png" alt="Settings About" />
-        <div class="fig-caption">UrbanSynth X — V3.5 | Urban Audio Music</div>
-      </div>
       <div class="placeholder-note">Official web/contact details placeholder: update website, support email, and social links before going live.</div>
     </section>
   </main>
