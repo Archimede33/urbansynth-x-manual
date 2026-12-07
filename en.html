@@ -8,201 +8,345 @@
     :root {
       --bg: #05070d;
       --panel: #0b101d;
-      --panel-2: #11182b;
-      --wood-dark: #2c160b;
-      --wood-mid: #4e2814;
-      --wood-light: #7a4222;
+      --panel-2: #11192d;
+      --wood-dark: #2a150b;
+      --wood-mid: #4d2613;
+      --wood-edge: #7a4222;
       --cyan: #00e5ff;
       --magenta: #ff2a9d;
-      --text: #eef4ff;
-      --muted: #9fb0cc;
-      --border: rgba(0, 229, 255, 0.25);
+      --gold: #ffb800;
+      --green: #22e56b;
+      --text: #e6eefc;
+      --muted: #8ea0c2;
+      --border: #1b2845;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #0d172a 0%, var(--bg) 65%);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(255, 42, 157, 0.08), transparent 38%),
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.10), transparent 42%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 28px 18px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      padding-bottom: 80px;
     }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
-      border: 6px solid var(--wood-mid);
-      box-shadow: 0 0 0 2px var(--wood-dark), 0 24px 60px rgba(0, 0, 0, 0.75);
-      border-radius: 16px;
-      padding: 36px 28px;
-    }
-
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 7, 13, 0.9);
+      border-bottom: 2px solid var(--wood-edge);
+      padding: 12px 24px;
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
     }
-
-    .brand {
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      font-size: 0.95rem;
-    }
-
-    .lang-switch a {
-      color: var(--text);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-    }
-
-    .lang-switch a:hover {
-      border-color: var(--cyan);
-      color: var(--cyan);
-    }
-
-    h1 {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      line-height: 1.15;
-      margin-bottom: 12px;
-      background: linear-gradient(90deg, var(--cyan), #ffffff 55%, var(--magenta));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 28px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-    }
-
-    .btn-primary,
-    .btn-secondary {
-      display: inline-block;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 13px 22px;
-      border-radius: 10px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), #0099ff);
-      color: #041018;
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.35);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 42, 157, 0.12);
-      color: var(--text);
-      border: 1px solid rgba(255, 42, 157, 0.55);
-    }
-
-    .btn-primary:hover,
-    .btn-secondary:hover {
-      transform: translateY(-2px);
-    }
-
-    .grid {
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, var(--wood-mid), var(--wood-dark));
+      border: 1px solid var(--gold);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: rgba(5, 7, 13, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 18px;
-    }
-
-    .card h2 {
-      font-size: 1rem;
+      place-items: center;
       color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.18);
+    }
+    .brand-title { font-weight: 700; font-size: 1rem; color: var(--text); }
+    .brand-sub { font-size: 0.78rem; color: var(--cyan); }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--panel);
+    }
+    .lang-switch a {
+      padding: 7px 14px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .lang-switch a.active {
+      background: linear-gradient(90deg, var(--cyan), #0099cc);
+      color: #041018;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 28px 20px; }
+    .hero {
+      background: linear-gradient(145deg, var(--panel), #070b14);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 30px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--magenta);
       margin-bottom: 8px;
     }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
+    .hero h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.45rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: #ffffff;
     }
-
-    footer {
-      margin-top: 36px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    .hero p { color: var(--muted); font-size: 1rem; max-width: 840px; margin-bottom: 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: linear-gradient(90deg, var(--cyan), #00a8d6);
+      color: #041018;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--panel-2);
+      color: var(--gold);
+      border: 1px solid rgba(255, 184, 0, 0.45);
+    }
+    .toc {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .toc h2 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px 18px;
+      list-style: none;
+    }
+    .toc-grid a { color: var(--text); text-decoration: none; font-size: 0.92rem; display: block; padding: 4px 0; }
+    .toc-grid a:hover { color: var(--cyan); text-decoration: underline; }
+    section.doc-section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    section.doc-section h2 {
+      font-size: 1.35rem;
+      color: var(--cyan);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    section.doc-section h3 { font-size: 1.08rem; color: var(--gold); margin: 20px 0 10px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 10px 0 16px 22px; }
+    li { margin-bottom: 7px; }
+    code {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      color: var(--cyan);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+    .callout {
+      background: rgba(255, 184, 0, 0.08);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+    }
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .bank-card {
+      background: var(--panel-2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .bank-card.analog { border-top: 3px solid #ff8800; }
+    .bank-card.hybrid { border-top: 3px solid #00d8ff; }
+    .bank-card.modular { border-top: 3px solid #d946ef; }
+    .bank-card.fm { border-top: 3px solid #22e56b; }
+    .bank-card strong { display: block; font-size: 0.98rem; margin-bottom: 4px; }
+    .bank-card span { font-size: 0.88rem; color: var(--muted); }
+    .placeholder-note {
+      background: rgba(255, 184, 0, 0.1);
+      border: 1px dashed var(--gold);
+      color: #ffe099;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin: 12px 0;
+    }
+    footer.site-footer {
+      max-width: 1040px;
+      margin: 30px auto 0;
+      padding: 18px 20px;
+      text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <div class="brand">Urban Audio Music • UrbanSynth X V3.5</div>
-      <div class="lang-switch">
-        <a href="index.html">Italiano (IT)</a>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h3l2-6 4 12 3-6h6" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">UrbanSynth X V3.5 — User Manual</div>
+        <div class="brand-sub">Urban Audio Music • macOS (VST3 / AU) • iPadOS &amp; iOS (Standalone / AUv3)</div>
+      </div>
+    </div>
+    <nav class="lang-switch" aria-label="Language switcher">
+      <a href="index.html">IT</a>
+      <a href="en.html" class="active">EN</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="hero-kicker">Urban Audio Music • C++17 / JUCE 8.0.4</div>
+      <h1>UrbanSynth X V3.5 — Complete Guide</h1>
+      <p>32-voice hybrid polyphonic synthesizer combining a Dual-Layer engine (Sample Playback + PolyBLEP Oscillators), resonant 4-Pole filter, Modulation Matrix, 3-track 64-Step Live Sequencer, Urban Drum Lab 8, Urban Equalizer, Drum 8 Console, and Dual FX.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="Manuale%20Utente%20UrbanSynth%20X%20V3.5%20(IT).pdf" target="_blank" rel="noopener">Open Manual PDF (IT)</a>
+        <a class="btn-secondary" href="index.html">Passa al Manuale Italiano</a>
       </div>
     </div>
 
-    <h1>UrbanSynth X V3.5 — Official User Manual</h1>
-    <p class="subtitle">
-      Complete reference guide for macOS (VST3 / Audio Unit) and iPadOS / iOS (AUv3 / Standalone):
-      dual sample playback, PolyBLEP oscillators, 4-pole filter, modulation matrix, 64-step live sequencer,
-      Urban Drum Lab 8, dual effects, and 6-band equalizer.
-    </p>
+    <nav class="toc">
+      <h2>Manual Contents</h2>
+      <ul class="toc-grid">
+        <li><a href="#intro">1. Introduction &amp; Architecture</a></li>
+        <li><a href="#install">2. Installation Notes</a></li>
+        <li><a href="#nav">3. Navigation, Zoom/Scroll &amp; iPhone</a></li>
+        <li><a href="#topbar">4. Top Bar, Preset Browser &amp; Store</a></li>
+        <li><a href="#synth">5. Synthesis, Modulation Matrix &amp; 3D Analyzer</a></li>
+        <li><a href="#seq-drum">6. 64-Step Sequencer &amp; Urban Drum Lab 8</a></li>
+        <li><a href="#eq-fx">7. Urban Equalizer, Drum 8 Console &amp; Dual FX</a></li>
+        <li><a href="#settings">8. Settings, AUv3 &amp; Support</a></li>
+      </ul>
+    </nav>
 
-    <div class="actions">
-      <!-- Sostituisci il nome del file qui sotto con quello esatto del PDF inglese nel repository -->
-      <a class="btn-primary" href="urbansynth_x_v35_user_manual_en.pdf" target="_blank" rel="noopener">
-        Open English User Manual (PDF)
-      </a>
-      <a class="btn-secondary" href="urbansynth_x_v35_user_manual_en.pdf" download>
-        Download PDF
-      </a>
-    </div>
+    <section id="intro" class="doc-section">
+      <h2>1. Introduction &amp; Architecture</h2>
+      <p><strong>UrbanSynth X V3.5</strong> pairs sample playback (WAV, AIFF, MP3) with anti-aliased PolyBLEP digital oscillators on a unified C++17 / JUCE 8.0.4 codebase across macOS, iPadOS, and iOS.</p>
+      <ul>
+        <li><strong>Dual-Layer Engine (32 voices):</strong> two independent layers (<em>INST 1 Cyan</em> and <em>INST 2 Magenta</em>) plus combined <em>HYB</em> mode, each featuring Sample Playback, PolyBLEP oscillators with Hard Sync, 4-Pole filter, ADSR envelopes, and Modulation Matrix routing.</li>
+        <li><strong>3-Track 64-Step Live Sequencer:</strong> real-time sequencing for <em>TRK 1</em> (Inst 1), <em>TRK 2</em> (Inst 2), and <em>TRK 3</em> (Urban Drum 8), supporting up to 8 chained banks (<code>A–H</code>, 512 steps), <code>∞ GENERATE</code>, <code>DRAG MIDI</code> / <code>DRAG WAV</code> export, and dedicated rhythm banks.</li>
+        <li><strong>Urban Drum Lab 8:</strong> 8-channel percussion rack (400 sounds, 73 real-time controls) paired with the 8-fader <strong>Drum 8 Console</strong> and dual-bus 6-band <strong>Urban Equalizer</strong> with tube stage.</li>
+      </ul>
+    </section>
 
-    <div class="grid">
-      <div class="card">
-        <h2>Hybrid Sound Engine</h2>
-        <p>Layer 1 (Cyan) and Layer 2 (Magenta) sample engines combined with PolyBLEP digital oscillators and 4-pole resonant filtering.</p>
-      </div>
-      <div class="card">
-        <h2>64-Step Sequencer &amp; Drum Lab 8</h2>
-        <p>Multi-track step sequencing across banks A–H, live parameter locks, MIDI/WAV drag export, and 8-channel percussion synthesis.</p>
-      </div>
-      <div class="card">
-        <h2>Studio &amp; Live Routing</h2>
-        <p>Real-time 3D analyzers, dual FX processors with -0.2 dB limiter, 6-band parametric EQ with tube stage, and MIDI/Link support.</p>
-      </div>
-    </div>
+    <section id="install" class="doc-section">
+      <h2>2. Installation Notes</h2>
+      <h3>macOS (VST3 &amp; Audio Unit)</h3>
+      <p>Run the macOS installer package (Universal Binary <code>arm64</code> + <code>x86_64</code>) to install <code>VST3</code> and <code>Audio Unit</code> plugins into standard system folders, then rescan plugins in your DAW.</p>
+      <h3>iPadOS &amp; iOS (Standalone &amp; AUv3)</h3>
+      <p>Use as a <strong>Standalone</strong> app (with USB MIDI, Bluetooth MIDI, and Ableton Link) or as an <strong>AUv3</strong> instrument inside Logic Pro for iPad, AUM, Cubasis, GarageBand, and BeatMaker.</p>
+    </section>
 
-    <footer>
-      <span>© 2026 Urban Audio Music — UrbanoArchimede</span>
-      <span>C++17 / JUCE 8.0.4 • VST3, AU &amp; AUv3</span>
-    </footer>
-  </div>
+    <section id="nav" class="doc-section">
+      <h2>3. Navigation, Zoom/Scroll Engine &amp; iPhone Tips</h2>
+      <p>The right sidebar provides instant access to <code>PANIC</code>, <code>KEYS</code> (multi-stage keyboard or fullscreen on touch devices), <code>CYB</code> / <code>URB</code> (toggle between Cyber and Urban themes), <code>XY</code>, <code>SEQ</code>, <code>DRM</code>, and <code>MOD</code>, alongside the unified <strong>Zoom/Scroll Engine</strong>.</p>
+      <div class="callout">
+        <h3>iPhone Usage Tips</h3>
+        <ul>
+          <li><strong>Move through the woodgrain gaps:</strong> on iPhone, slide your finger along the <strong>woodgrain spaces between modules</strong> or use the right scroll bar to pan cleanly without accidental control presses. Scroll locks automatically while adjusting active controls.</li>
+          <li><strong>Sequencer ZOOM / PAN zone:</strong> inside the 64-Step Sequencer on iPhone, use the dedicated <code>ZOOM / PAN</code> control at the bottom right to zoom in safely.</li>
+          <li><strong>Urban Drum Lab 8 in portrait:</strong> rotate the iPhone to <strong>portrait orientation</strong> for a clear view of all 8 channels (<code>KICK</code>, <code>SNARE</code>, etc.), trigger the tempo-synced independent <strong>Arpeggiator (<code>ARP</code>)</strong> while playing keyboard leads over the sequencer, add warmth via <code>W</code>, and select or generate rhythmic banks per channel.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="topbar" class="doc-section">
+      <h2>4. Top Bar, Preset Browser &amp; Store</h2>
+      <p>The top bar provides Sun/Moon theme switching, <em>Undo/Redo</em>, <code>MIDI MAP</code>, <code>CLEAR CC</code>, preset Save/Load/Delete, <code>BPM</code> readout, <code>&lt; / &gt;</code> navigation, resource meter, <strong>Store (Cart icon)</strong>, and <strong>Settings</strong>.</p>
+      <h3>Preset Browser &amp; Store</h3>
+      <p>Includes <strong>18 factory banks</strong> (<code>01 COSMIC HORIZONS</code> → <code>18 VELVET GOLD</code>) plus <code>USER BANK</code>, featuring <strong>[XXX] factory presets</strong> <em>(placeholder pending final patch count)</em>, <code>NEW</code>, <code>RANDOM</code>, <code>RENAME</code>, <code>DELETE</code>, <code>COPY PRESET</code>, <code>PASTE PRESET</code>, and expansion access via the <strong>Cart</strong> icon.</p>
+      <div class="placeholder-note">Factory preset count placeholder: replace <strong>[XXX]</strong> with the exact final preset count upon release.</div>
+    </section>
+
+    <section id="synth" class="doc-section">
+      <h2>5. Synthesis, Modulation Matrix &amp; 3D Analyzer</h2>
+      <p>Dual anti-aliased PolyBLEP oscillators, resonant 4-Pole filter with LFO, ADSR envelopes (<code>L1</code> / <code>L2</code> / <code>HYB</code>), <strong>Modulation Matrix (MOD)</strong>, and interactive <strong>3D Analyzer</strong>.</p>
+      <h3>Modulation Matrix (MOD) — On-the-Fly Dynamic Modulation</h3>
+      <p>Route any parameter or expressive control (such as <code>CUTOFF</code>, <code>PITCH</code>, <code>MOD WHEEL</code>, or <code>PIT</code>) to sources including <em>Velocity</em>, <em>Key Track</em>, <em>Modwheel</em>, <em>Slider 1/2</em>, <em>Filter Env</em>, <em>Amp Env</em>, <em>LFO 1</em>, <em>Random</em>, and <em>Pitch Wheel</em>, with unipolar or <strong>BI-POLAR</strong> depth, percentage amount, optional controller, and <code>Speed / Rate (Hz)</code>.</p>
+      <ol>
+        <li>Open <code>MOD</code> or touch/click the target knob or expressive control you want to modulate.</li>
+        <li>In <code>SOURCES</code>, pick the layer (<code>L1</code>, <code>L2</code>, <code>HYB</code>) and choose a source (such as <code>LFO 1</code> for animated wave motion).</li>
+        <li>Enable with <code>ENABLED</code>, toggle standard or <code>BI-POLAR</code> modulation, and adjust <code>Direct Amount</code> and <code>Speed / Rate (Hz)</code>.</li>
+        <li>Check <code>SUMMARY</code> for an overview of active routings or use <code>CLEAR ALL MODS</code> to reset.</li>
+      </ol>
+    </section>
+
+    <section id="seq-drum" class="doc-section">
+      <h2>6. 64-Step Sequencer &amp; Urban Drum Lab 8</h2>
+      <p>From the <strong>Mini-Sequencer</strong> you can isolate <em>Inst 1</em>, <em>Inst 2</em>, or <em>Drum</em>, edit up to 32 steps/channels via touch or mouse, and read active drum voices via color markers on <em>Track 3 (Drum)</em>. The <strong>64-Step Live Sequencer</strong> (3 tracks, up to 8 banks <code>A–H</code> for 512 steps with live <code>T1/T2/T3</code> tracking, <code>AUTO</code>/manual mode, <code>∞ GENERATE</code>, <code>DRAG MIDI</code> / <code>DRAG WAV</code> export, continuous drag painting, <code>COPY/PASTE</code>, and <code>LOCK</code>) features four rhythm banks:</p>
+      <div class="bank-grid">
+        <div class="bank-card analog"><strong>ANALOG 8</strong><span>Warm, round, and organic analog feel.</span></div>
+        <div class="bank-card hybrid"><strong>HYBRID PULSE</strong><span>Club sub-punch, dense transients, and overdrive.</span></div>
+        <div class="bank-card modular"><strong>MODULAR PERC</strong><span>Semi-modular percussion, gritty FM, and industrial.</span></div>
+        <div class="bank-card fm"><strong>FM DRUMS</strong><span>Surgical transients for modern techno and electro.</span></div>
+      </div>
+      <p>In <strong>Urban Drum Lab 8</strong> (8 channels, 73 controls, Beat Roll <code>1/8</code>–<code>1/64</code>, <code>HH CHOKE</code>, <code>MAP</code>/<code>DEL MAP</code>, <code>M</code>, <code>S</code>, tempo-synced independent <code>ARP</code> even while playing keyboard leads over the sequencer, <code>G+ACC</code>, <code>W</code>, and Insert Drive) you can shape every drum channel live.</p>
+    </section>
+
+    <section id="eq-fx" class="doc-section">
+      <h2>7. Urban Equalizer, Drum 8 Console &amp; Dual FX</h2>
+      <p>The zero-latency 6-band <strong>Urban Equalizer</strong> with tube stage (<code>TUBE</code>) switches between <code>BUS: INST</code> and <code>BUS: DRUM</code>, letting you drag directly inside <code>DRIFT</code>, <code>D-GLUE</code>, and <code>SC</code> for on-screen percentage adjustment, alongside the 8-fader <strong>Drum 8 Console</strong> (<code>LEVEL</code>, <code>WARM / TONE</code>, <code>PUNCH</code> with <code>M</code>/<code>S</code>) and <strong>Dual FX</strong> with <code>-0.2 dB</code> Master Limiter.</p>
+    </section>
+
+    <section id="settings" class="doc-section">
+      <h2>8. Settings, AUv3 &amp; Support</h2>
+      <p>Full access to <code>ADVANCED</code>, <code>CONFIGURATION</code> (buffer size, sample rate, Ableton Link), <code>MIDI</code>, <code>SHARE</code>, <code>MANUAL</code>, and <code>ABOUT</code>, plus direct in-app <code>CONTACT US FOR HELP</code> and <code>VISIT STORE / RATE</code> buttons.</p>
+      <div class="placeholder-note">Official web/contact details placeholder: update website, support email, and social links before going live.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    UrbanSynth X V3.5 • Urban Audio Music • Official User Manual
+  </footer>
 </body>
 </html>
