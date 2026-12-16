@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UrbanSynth X V3.5 — Official User Manual | Urban Audio Music</title>
+  <title>UrbanSynth X V3.5 — Manuale utente ufficiale | Urban Audio Music</title>
   <style>
     :root {
       --bg: #05070d;
@@ -21,7 +21,7 @@
       --border: #1b2845;
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background:
@@ -223,6 +223,34 @@
       font-size: 0.86rem;
       border-top: 1px solid var(--border);
     }
+  
+    .doc-section table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: 0.93rem; }
+    .doc-section th, .doc-section td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .doc-section th { background: var(--panel-2); color: var(--cyan); font-weight: 700; }
+    .doc-section tr:nth-child(even) td { background: rgba(255, 255, 255, 0.015); }
+    kbd { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); border-bottom-width: 2px; padding: 0 6px; border-radius: 5px; font-family: inherit; font-size: 0.86em; }
+    .doc-section a, .site-footer a { color: var(--cyan); }
+    .edition { color: var(--muted); font-size: 0.86rem; margin-top: 10px; }
+    @media print {
+      *, *::before, *::after { background: transparent !important; box-shadow: none !important; }
+      html, body { background: #fff !important; color: #111 !important; }
+      .topbar { position: static !important; border-bottom: 1px solid #999 !important; }
+      .brand-title, .brand-sub, .hero-kicker { color: #333 !important; }
+      .hero-actions, .lang-switch, .brand-icon { display: none !important; }
+      .hero, section.doc-section, .toc { border: 1px solid #bbb !important; }
+      p, li, td, span, .hero p, .toc-grid a { color: #111 !important; }
+      .hero h1, section.doc-section h2, .toc h2 { color: #003a52 !important; }
+      section.doc-section h3 { color: #6b4b00 !important; }
+      .doc-section th { background: #eef2f7 !important; color: #111 !important; }
+      code { color: #0b4f6c !important; background: #f2f7fa !important; border-color: #cfe3ec !important; }
+      kbd { color: #111 !important; border-color: #999 !important; }
+      .callout { border-left: 4px solid #b38300 !important; }
+      .bank-card { border: 1px solid #bbb !important; }
+      .bank-card span { color: #333 !important; }
+      section.doc-section, .bank-card, tr, .callout { page-break-inside: avoid; }
+      .site-footer, .site-footer a, .edition { color: #444 !important; }
+      a { color: #0b4f6c !important; }
+    }
   </style>
 </head>
 <body>
@@ -234,119 +262,320 @@
         </svg>
       </div>
       <div>
-        <div class="brand-title">UrbanSynth X V3.5 — User Manual</div>
-        <div class="brand-sub">Urban Audio Music • macOS (VST3 / AU) • iPadOS &amp; iOS (Standalone / AUv3)</div>
+        <div class="brand-title">UrbanSynth X V3.5 — Manuale utente</div>
+        <div class="brand-sub">Urban Audio Music • macOS (VST3 / AU) • iPadOS e iOS (Standalone / AUv3)</div>
       </div>
     </div>
     <nav class="lang-switch" aria-label="Language switcher">
-      <a href="index.html">IT</a>
-      <a href="en.html" class="active">EN</a>
+      <a href="index.html" class="active">IT</a>
+      <a href="en.html">EN</a>
     </nav>
   </header>
 
   <main class="container">
     <div class="hero">
-      <div class="hero-kicker">Urban Audio Music • C++17 / JUCE 8.0.4</div>
-      <h1>UrbanSynth X V3.5 — Complete Guide</h1>
-      <p>32-voice hybrid polyphonic synthesizer combining a Dual-Layer engine (Sample Playback + PolyBLEP Oscillators), resonant 4-Pole filter, Modulation Matrix, 3-track 64-Step Live Sequencer, Urban Drum Lab 8, Urban Equalizer, Drum 8 Console, and Dual FX.</p>
+      <div class="hero-kicker">Urban Audio Music • Edizione del 16 dicembre 2026</div>
+      <h1>UrbanSynth X V3.5 — Guida completa</h1>
+      <p>Sintetizzatore ibrido polifonico a 32 voci: due layer (campioni e oscillatori PolyBLEP), filtro risonante a 4 poli, Modulation Matrix, sequencer a 64 step con il lettore MIDI FEDELE, Urban Drum Lab 8, URBAN MIXER, Urban Equalizer, doppio FX e una libreria di preset in 29 sezioni.</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="Manuale%20Utente%20UrbanSynth%20X%20V3.5%20(IT).pdf" target="_blank" rel="noopener">Open Manual PDF (IT)</a>
-        <a class="btn-secondary" href="index.html">Passa al Manuale Italiano</a>
+        <a class="btn-primary" href="urbansynth-x-manuale-it-2026-12.pdf" target="_blank" rel="noopener">Apri il manuale in PDF</a>
+        <a class="btn-secondary" href="urbansynth-x-manuale-it-2026-12.pdf" download>Scarica il PDF</a>
+        <a class="btn-secondary" href="en.html">English version</a>
       </div>
     </div>
 
     <nav class="toc">
-      <h2>Manual Contents</h2>
+      <h2>Indice</h2>
       <ul class="toc-grid">
-        <li><a href="#intro">1. Introduction &amp; Architecture</a></li>
-        <li><a href="#install">2. Installation Notes</a></li>
-        <li><a href="#nav">3. Navigation, Zoom/Scroll &amp; iPhone</a></li>
-        <li><a href="#topbar">4. Top Bar, Preset Browser &amp; Store</a></li>
-        <li><a href="#synth">5. Synthesis, Modulation Matrix &amp; 3D Analyzer</a></li>
-        <li><a href="#seq-drum">6. 64-Step Sequencer &amp; Urban Drum Lab 8</a></li>
-        <li><a href="#eq-fx">7. Urban Equalizer, Drum 8 Console &amp; Dual FX</a></li>
-        <li><a href="#settings">8. Settings, AUv3 &amp; Support</a></li>
+        <li><a href="#intro">1. Introduzione e architettura</a></li>
+        <li><a href="#install">2. Installazione</a></li>
+        <li><a href="#nav">3. Navigazione, zoom e iPhone</a></li>
+        <li><a href="#topbar">4. Barra superiore e browser dei preset</a></li>
+        <li><a href="#library">5. La libreria dei preset</a></li>
+        <li><a href="#layers">6. Motore Dual-Layer: L1 / L2 / HYB</a></li>
+        <li><a href="#synth">7. Campioni, oscillatori, filtro e inviluppi</a></li>
+        <li><a href="#mod">8. Modulation Matrix e 3D Analyzer</a></li>
+        <li><a href="#shaper">9. Drum &amp; Sample Shaper e Kick Lab</a></li>
+        <li><a href="#seq">10. Sequencer a 64 step e Urban Drum Lab 8</a></li>
+        <li><a href="#midi">11. MIDI FEDELE, AUTO SOUND, campioni e tastiere</a></li>
+        <li><a href="#arp">12. Arpeggiatore e performance</a></li>
+        <li><a href="#fx">13. Urban Equalizer, Drum 8 Console, FX e limiter</a></li>
+        <li><a href="#mixer">14. URBAN MIXER</a></li>
+        <li><a href="#midimap">15. MIDI MAP</a></li>
+        <li><a href="#settings">16. Impostazioni e supporto</a></li>
+        <li><a href="#credits">17. Crediti dei campioni</a></li>
       </ul>
     </nav>
 
     <section id="intro" class="doc-section">
-      <h2>1. Introduction &amp; Architecture</h2>
-      <p><strong>UrbanSynth X V3.5</strong> pairs sample playback (WAV, AIFF, MP3) with anti-aliased PolyBLEP digital oscillators on a unified C++17 / JUCE 8.0.4 codebase across macOS, iPadOS, and iOS.</p>
+      <h2>1. Introduzione e architettura</h2>
+      <p><strong>UrbanSynth X V3.5</strong> unisce la riproduzione di campioni (WAV, AIFF, MP3, FLAC) e due oscillatori digitali PolyBLEP anti-aliasing, con lo stesso motore su macOS, iPadOS e iOS.</p>
       <ul>
-        <li><strong>Dual-Layer Engine (32 voices):</strong> two independent layers (<em>INST 1 Cyan</em> and <em>INST 2 Magenta</em>) plus combined <em>HYB</em> mode, each featuring Sample Playback, PolyBLEP oscillators with Hard Sync, 4-Pole filter, ADSR envelopes, and Modulation Matrix routing.</li>
-        <li><strong>3-Track 64-Step Live Sequencer:</strong> real-time sequencing for <em>TRK 1</em> (Inst 1), <em>TRK 2</em> (Inst 2), and <em>TRK 3</em> (Urban Drum 8), supporting up to 8 chained banks (<code>A–H</code>, 512 steps), <code>∞ GENERATE</code>, <code>DRAG MIDI</code> / <code>DRAG WAV</code> export, and dedicated rhythm banks.</li>
-        <li><strong>Urban Drum Lab 8:</strong> 8-channel percussion rack (400 sounds, 73 real-time controls) paired with the 8-fader <strong>Drum 8 Console</strong> and dual-bus 6-band <strong>Urban Equalizer</strong> with tube stage.</li>
+        <li><strong>Motore Dual-Layer (32 voci):</strong> due layer indipendenti (<em>INST 1 Ciano</em> e <em>INST 2 Magenta</em>) e la modalità combinata <em>HYB</em>. Ogni layer ha campioni, oscillatori PolyBLEP con Hard Sync, filtro a 4 poli, inviluppi ADSR e Modulation Matrix.</li>
+        <li><strong>Sequencer a 64 step su 3 tracce:</strong> <em>TRK 1</em> (INST 1), <em>TRK 2</em> (INST 2) e <em>TRK 3</em> (batteria), fino a 8 banchi concatenati (<code>A–H</code>, 512 step), <code>∞ GENERATE</code>, esportazione <code>DRAG MIDI</code> / <code>DRAG WAV</code> e il lettore <strong>MIDI FEDELE</strong>, che suona un file MIDI esattamente com'è.</li>
+        <li><strong>Urban Drum Lab 8:</strong> batteria a 8 canali (400 suoni, 73 controlli in tempo reale) con la <strong>Drum 8 Console</strong> a 8 fader e l'<strong>Urban Equalizer</strong> a 6 bande con stadio valvolare.</li>
+        <li><strong>URBAN MIXER:</strong> un fader, MUTE e SOLO per ogni strumento e per chi suona (tastiera, SEQ 1, SEQ 2), più il MASTER.</li>
+        <li><strong>Libreria dei preset in 29 sezioni</strong>, dai bassi alle salite prima del drop, con il browser che le tiene in ordine.</li>
       </ul>
     </section>
 
     <section id="install" class="doc-section">
-      <h2>2. Installation Notes</h2>
-      <h3>macOS (VST3 &amp; Audio Unit)</h3>
-      <p>Run the macOS installer package (Universal Binary <code>arm64</code> + <code>x86_64</code>) to install <code>VST3</code> and <code>Audio Unit</code> plugins into standard system folders, then rescan plugins in your DAW.</p>
-      <h3>iPadOS &amp; iOS (Standalone &amp; AUv3)</h3>
-      <p>Use as a <strong>Standalone</strong> app (with USB MIDI, Bluetooth MIDI, and Ableton Link) or as an <strong>AUv3</strong> instrument inside Logic Pro for iPad, AUM, Cubasis, GarageBand, and BeatMaker.</p>
+      <h2>2. Installazione</h2>
+      <h3>macOS (VST3 e Audio Unit)</h3>
+      <p>Avvia il pacchetto di installazione per macOS (Universal Binary arm64 + x86_64): installa i plugin VST3 e Audio Unit nelle cartelle di sistema standard. Poi fai ripetere la scansione dei plugin alla tua DAW.</p>
+      <h3>iPadOS e iOS (Standalone e AUv3)</h3>
+      <p>Usalo come app autonoma (con MIDI USB, MIDI Bluetooth e Ableton Link) oppure come strumento AUv3 dentro Logic Pro per iPad, AUM, Cubasis, GarageBand e BeatMaker. Nelle app ospiti la finestra si adatta da sola alle dimensioni.</p>
     </section>
 
     <section id="nav" class="doc-section">
-      <h2>3. Navigation, Zoom/Scroll Engine &amp; iPhone Tips</h2>
-      <p>The right sidebar provides instant access to <code>PANIC</code>, <code>KEYS</code> (multi-stage keyboard or fullscreen on touch devices), <code>CYB</code> / <code>URB</code> (toggle between Cyber and Urban themes), <code>XY</code>, <code>SEQ</code>, <code>DRM</code>, and <code>MOD</code>, alongside the unified <strong>Zoom/Scroll Engine</strong>.</p>
-      <div class="callout">
-        <h3>iPhone Usage Tips</h3>
-        <ul>
-          <li><strong>Move through the woodgrain gaps:</strong> on iPhone, slide your finger along the <strong>woodgrain spaces between modules</strong> or use the right scroll bar to pan cleanly without accidental control presses. Scroll locks automatically while adjusting active controls.</li>
-          <li><strong>Sequencer ZOOM / PAN zone:</strong> inside the 64-Step Sequencer on iPhone, use the dedicated <code>ZOOM / PAN</code> control at the bottom right to zoom in safely.</li>
-          <li><strong>Urban Drum Lab 8 in portrait:</strong> rotate the iPhone to <strong>portrait orientation</strong> for a clear view of all 8 channels (<code>KICK</code>, <code>SNARE</code>, etc.), trigger the tempo-synced independent <strong>Arpeggiator (<code>ARP</code>)</strong> while playing keyboard leads over the sequencer, add warmth via <code>W</code>, and select or generate rhythmic banks per channel.</li>
-        </ul>
-      </div>
+      <h2>3. Navigazione, zoom e iPhone</h2>
+      <p>La colonna in radica a destra dà accesso immediato a <code>PANIC</code>, <code>KEYS</code> (tastiera a più livelli, o a tutto schermo sui dispositivi touch), <code>CYB</code> / <code>URB</code> (temi Cyber e Urban), <code>XY</code>, <code>SEQ</code>, <code>DRM</code>, <code>MOD</code> e <code>MIXER</code>, insieme al sistema unico di zoom e scorrimento.</p>
+      <ul>
+        <li><strong>Sul Mac:</strong> la rotella del mouse o il trackpad fanno scorrere il rack nella fascia del cursore laterale, a destra. Manopole e cursori non si muovono con la rotella: si trascinano. Tieni premuto <kbd>Shift</kbd> mentre trascini per la regolazione fine.</li>
+        <li><strong>iPhone, spostarsi tra i moduli:</strong> fai scorrere il dito negli spazi in radica tra i moduli, oppure usa la barra di scorrimento a destra, per non toccare i controlli per sbaglio. Lo scorrimento si blocca mentre stai regolando un controllo.</li>
+        <li><strong>iPhone, zoom del sequencer:</strong> nel sequencer a 64 step usa il controllo <code>ZOOM / PAN</code> in basso a destra.</li>
+        <li><strong>iPhone, Drum Lab in verticale:</strong> ruota l'iPhone in verticale per vedere bene tutti gli 8 canali (KICK, SNARE...).</li>
+      </ul>
     </section>
 
     <section id="topbar" class="doc-section">
-      <h2>4. Top Bar, Preset Browser &amp; Store</h2>
-      <p>The top bar provides Sun/Moon theme switching, <em>Undo/Redo</em>, <code>MIDI MAP</code>, <code>CLEAR CC</code>, preset Save/Load/Delete, <code>BPM</code> readout, <code>&lt; / &gt;</code> navigation, resource meter, <strong>Store (Cart icon)</strong>, and <strong>Settings</strong>.</p>
-      <h3>Preset Browser &amp; Store</h3>
-      <p>Includes <strong>18 factory banks</strong> (<code>01 COSMIC HORIZONS</code> → <code>18 VELVET GOLD</code>) plus <code>USER BANK</code>, featuring <strong>[XXX] factory presets</strong> <em>(placeholder pending final patch count)</em>, <code>NEW</code>, <code>RANDOM</code>, <code>RENAME</code>, <code>DELETE</code>, <code>COPY PRESET</code>, <code>PASTE PRESET</code>, and expansion access via the <strong>Cart</strong> icon.</p>
-      <div class="placeholder-note">Factory preset count placeholder: replace <strong>[XXX]</strong> with the exact final preset count upon release.</div>
+      <h2>4. Barra superiore e browser dei preset</h2>
+      <p>La barra superiore contiene il cambio tema (sole / luna), Undo / Redo, <code>MIDI MAP</code>, <code>CLEAR CC</code>, le icone per salvare, caricare ed eliminare i preset, i BPM, le frecce <code>&lt;</code> <code>&gt;</code>, <code>INIT</code>, <code>PANIC</code>, l'indicatore delle risorse, lo <strong>Store</strong> (icona carrello, per le espansioni) e le <strong>Impostazioni</strong> (icona ingranaggio).</p>
+      <h3>Il browser dei preset</h3>
+      <p>L'icona di caricamento apre il browser: a sinistra le sezioni, al centro i preset della sezione scelta. Tocca un preset per caricarlo.</p>
+      <ul>
+        <li><strong>Tasti:</strong> <code>NEW PRESET</code>, <code>RANDOM PRESET</code>, <code>RENAME PRESET</code>, <code>DELETE PRESET</code>, <code>COPY PRESET</code>, <code>PASTE PRESET</code>, <code>NEW BANK</code>, <code>RENAME BANK</code>, <code>DELETE BANK</code>.</li>
+        <li><strong>Menu del preset</strong> (clic destro): salva o sovrascrivi, rinomina, copia e incolla il suono, elimina (cestino), apri la cartella dei preset nel Finder.</li>
+        <li><strong>Spostare un preset nell'elenco:</strong> ogni riga ha a destra la maniglia <strong>≡</strong>. Toccala e trascina: una linea azzurra mostra dove lo lasci. L'ordine resta salvato.</li>
+        <li><strong>Spostare un preset in un'altra sezione:</strong> trascinalo su una sezione a sinistra. Il plugin aggiunge al nome la sigla della sezione (per esempio <code>GT</code>). Lasciandolo su <strong>USER BANK</strong> la sigla si toglie.</li>
+      </ul>
+      <h3>Le frecce &lt; &gt;</h3>
+      <p>Le frecce scorrono i preset <strong>della sezione che hai scelto nel browser</strong>. Dopo l'ultimo preset si ricomincia dal primo della stessa sezione, e con <code>&lt;</code> dal primo si va all'ultimo. In <strong>00 ALL PRESETS</strong> si scorre tutta la libreria.</p>
+      <div class="callout"><strong>INIT e PANIC:</strong> <code>INIT</code> riporta il suono al punto di partenza per costruirne uno nuovo da zero. <code>PANIC</code> spegne all'istante tutte le voci.</div>
+    </section>
+
+    <section id="library" class="doc-section">
+      <h2>5. La libreria dei preset</h2>
+      <p>I preset sono divisi in sezioni. La sezione di un preset è scritta in fondo al suo nome con una sigla di due lettere: <em>Golden Wood Fingerpick <strong>GT</strong></em> sta in <strong>12 GUITARS</strong>.</p>
+      <p>Le sezioni dalla 11 alla 29 sono nate nello stesso spirito: suoni nuovi e ricercati, caldi e organici, per downtempo, slow house e melodic techno (da 85 a 125 BPM). Ogni preset ha due parti:</p>
+      <ul>
+        <li><strong>il suono principale su INST 1;</strong></li>
+        <li><strong>un basso su INST 2 con un suo giro</strong>, scritto apposta per quel preset.</li>
+      </ul>
+      <p>Ogni preset porta anche la sua sequenza di 8 battute, al suo tempo: premi <code>PLAY</code> per sentirla, poi suona dalla tastiera. La batteria è presente solo nei preset della sezione <strong>01 CLUB / STARTER</strong>. Per ascoltare tutti gli altri sopra lo stesso ritmo, accendi una batteria nel DRUM LAB con il lucchetto chiuso (<code>LOCK</code>, vedi il capitolo 10).</p>
+      <table>
+        <tr><th>Sezione</th><th>Cosa trovi</th></tr>
+        <tr><td><strong>00 ALL PRESETS</strong></td><td>Tutta la libreria in un unico elenco.</td></tr>
+        <tr><td><strong>01 CLUB / STARTER</strong> (CL)</td><td>Suoni pronti per il club, con la loro batteria.</td></tr>
+        <tr><td><strong>02 BASS</strong> (BS)</td><td>Bassi.</td></tr>
+        <tr><td><strong>03 SEQUENCE / ARP</strong> (SQ)</td><td>Sequenze e arpeggi.</td></tr>
+        <tr><td><strong>04 PADS</strong> (PD)</td><td>Pad.</td></tr>
+        <tr><td><strong>05 ORCHESTRA</strong> (OR)</td><td>Archi, fiati e ottoni.</td></tr>
+        <tr><td><strong>06 KEYS</strong> (KY)</td><td>Pianoforti e tastiere.</td></tr>
+        <tr><td><strong>07 LEAD</strong> (LD)</td><td>Suoni solisti.</td></tr>
+        <tr><td><strong>08 SYNTH / POLY</strong> (SY)</td><td>Synth polifonici.</td></tr>
+        <tr><td><strong>09 PLUCK</strong> (PL)</td><td>Suoni pizzicati.</td></tr>
+        <tr><td><strong>10 FX / PAULI</strong> (FX)</td><td>Effetti e il motore PAULI.</td></tr>
+        <tr><td><strong>11 PERC ARP / GLITCH</strong> (DR)</td><td>Arpeggi percussivi e frammenti su strumenti intonati.</td></tr>
+        <tr><td><strong>12 GUITARS</strong> (GT)</td><td>Chitarre suonate: nylon, acustiche, elettriche con eco.</td></tr>
+        <tr><td><strong>13 BELLS &amp; MALLETS</strong> (BL)</td><td>Campane morbide, marimba, vibrafono, steel pan.</td></tr>
+        <tr><td><strong>14 BOWED STRINGS</strong> (BW)</td><td>Archi suonati con l'arco.</td></tr>
+        <tr><td><strong>15 ORGANS</strong> (OG)</td><td>Organi e registri.</td></tr>
+        <tr><td><strong>16 VOICES &amp; CHOIRS</strong> (VX)</td><td>Voci e cori.</td></tr>
+        <tr><td><strong>17 WORLD / ETHNIC</strong> (WD)</td><td>Strumenti dal mondo.</td></tr>
+        <tr><td><strong>18 ORGANIC PERC</strong> (OP)</td><td>Percussioni intonate, legni e tamburi accordati.</td></tr>
+        <tr><td><strong>19 HITS &amp; STABS</strong> (HT)</td><td>Colpi e accordi in levare.</td></tr>
+        <tr><td><strong>20 DISTORTED</strong> (DS)</td><td>Motori di sintesi saturati, caldi e profondi.</td></tr>
+        <tr><td><strong>21 ELECTRO CHAOS</strong> (EC)</td><td>Sequenze elettroniche nervose e synth che si trasformano.</td></tr>
+        <tr><td><strong>22 RETRO / VINTAGE</strong> (RT)</td><td>Colori d'epoca.</td></tr>
+        <tr><td><strong>23 STRING MACHINES</strong> (SM)</td><td>Archi sintetici d'epoca.</td></tr>
+        <tr><td><strong>24 SYNTH LONG</strong> (SN)</td><td>Synth lunghi che cantano.</td></tr>
+        <tr><td><strong>25 TEXTURES</strong> (TX)</td><td>Tessiture in movimento.</td></tr>
+        <tr><td><strong>26 SOUNDSCAPES</strong> (SC)</td><td>Paesaggi sonori.</td></tr>
+        <tr><td><strong>27 NOISE TEXTURES</strong> (NZ)</td><td>Fruscii caldi e intonati: rulli leggeri come pioggia e vento.</td></tr>
+        <tr><td><strong>28 RISERS / TRANSITIONS</strong> (TR)</td><td>Salite di 8 battute che preparano il drop: il basso tace alla fine e rientra col giro.</td></tr>
+        <tr><td><strong>29 TAPE &amp; OPTICAL</strong> (TP)</td><td>Suoni da nastro e da disco, con l'oscillazione del nastro.</td></tr>
+        <tr><td><strong>31 FACTORY SYNTH</strong></td><td>I preset di fabbrica interni al synth.</td></tr>
+        <tr><td><strong>USER BANK</strong></td><td>I tuoi preset senza sigla di sezione.</td></tr>
+      </table>
+    </section>
+
+    <section id="layers" class="doc-section">
+      <h2>6. Motore Dual-Layer: L1 / L2 / HYB</h2>
+      <p>UrbanSynth X unisce due motori indipendenti in parallelo: <strong>Layer 1 (Ciano)</strong> e <strong>Layer 2 (Magenta)</strong>. Il selettore sui pannelli Filtro, Inviluppi ed Effetti decide quale layer stai regolando.</p>
+      <table>
+        <tr><th>Modalità</th><th>Colore</th><th>Comportamento</th></tr>
+        <tr><td><strong>L1</strong></td><td>Ciano</td><td>Regola solo Layer 1 (INST 1, OSC 1, Filtro 1, ADSR 1).</td></tr>
+        <tr><td><strong>L2</strong></td><td>Magenta</td><td>Regola solo Layer 2 (INST 2, OSC 2, Filtro 2, ADSR 2).</td></tr>
+        <tr><td><strong>HYB</strong></td><td>Ibrido</td><td>Regola i due layer insieme: ogni manopola, il display 3D o il controller MIDI aggiornano entrambi in tempo reale.</td></tr>
+      </table>
     </section>
 
     <section id="synth" class="doc-section">
-      <h2>5. Synthesis, Modulation Matrix &amp; 3D Analyzer</h2>
-      <p>Dual anti-aliased PolyBLEP oscillators, resonant 4-Pole filter with LFO, ADSR envelopes (<code>L1</code> / <code>L2</code> / <code>HYB</code>), <strong>Modulation Matrix (MOD)</strong>, and interactive <strong>3D Analyzer</strong>.</p>
-      <h3>Modulation Matrix (MOD) — On-the-Fly Dynamic Modulation</h3>
-      <p>Route any parameter or expressive control (such as <code>CUTOFF</code>, <code>PITCH</code>, <code>MOD WHEEL</code>, or <code>PIT</code>) to sources including <em>Velocity</em>, <em>Key Track</em>, <em>Modwheel</em>, <em>Slider 1/2</em>, <em>Filter Env</em>, <em>Amp Env</em>, <em>LFO 1</em>, <em>Random</em>, and <em>Pitch Wheel</em>, with unipolar or <strong>BI-POLAR</strong> depth, percentage amount, optional controller, and <code>Speed / Rate (Hz)</code>.</p>
+      <h2>7. Campioni, oscillatori, filtro e inviluppi</h2>
+      <h3>Campioni (INST 1 / INST 2)</h3>
+      <ul>
+        <li><strong>Trascina e lascia:</strong> trascina file <code>WAV</code>, <code>AIFF</code>, <code>MP3</code> o <code>FLAC</code> nei box INST 1 o INST 2 in alto a sinistra.</li>
+        <li><strong>Controlli:</strong> <code>INST</code> (scelta dello strumento), <code>LEVEL</code>, <code>PITCH</code> (semitoni), <code>TONE</code> (equilibrio tra bassi e acuti) e <code>REV</code> (riproduzione al contrario).</li>
+        <li><strong>SOLO SAMPLE:</strong> fa sentire solo i campioni, senza gli oscillatori.</li>
+      </ul>
+      <h3>Oscillatori PolyBLEP</h3>
+      <ul>
+        <li><strong>WAVE 1 / WAVE 2</strong> con <code>SHAPE</code> e <code>SHP 2</code> (larghezza d'impulso e morphing).</li>
+        <li><strong>OSC 1 LVL / OSC 2 LVL / OSC VOL:</strong> livelli dei due oscillatori e volume della sezione.</li>
+        <li><strong>PITCH e FINE:</strong> intonazione a semitoni e leggera stonatura per spessore analogico.</li>
+        <li><strong>SYNC 2&gt;1:</strong> Hard Sync dell'oscillatore 2 sull'oscillatore 1, per lead taglienti e sweep armonici.</li>
+        <li><strong>OSC FREE:</strong> spento, gli oscillatori passano nel filtro insieme a INST 1 e seguono LFO, inviluppo del filtro, MOD e step. Acceso, tengono il timbro delle manopole del filtro (CUTOFF, RES, KEYTRK) ma non quei movimenti automatici: li fai muovere tu con MOD sulle loro manopole.</li>
+      </ul>
+      <h3>Filtro a 4 poli e LFO</h3>
+      <table>
+        <tr><th>Parametro</th><th>Funzione</th></tr>
+        <tr><td><strong>CUTOFF / RES</strong></td><td>Frequenza di taglio e risonanza, fino all'auto-oscillazione.</td></tr>
+        <tr><td><strong>DRIVE</strong></td><td>Saturazione prima del filtro, per calore e presenza.</td></tr>
+        <tr><td><strong>KEYTRK / ENV AMT</strong></td><td>Quanto il filtro segue la tastiera, e profondità (positiva o negativa) dell'inviluppo del filtro.</td></tr>
+        <tr><td><strong>SLOP / GLIDE</strong></td><td>Piccola deriva d'intonazione in stile analogico, e portamento tra le note.</td></tr>
+        <tr><td><strong>LFO SHP / HZ / &gt;CUT / &gt;PIT</strong></td><td>Forma d'onda, velocità e quantità verso il filtro e verso l'intonazione.</td></tr>
+      </table>
+      <h3>Inviluppi ADSR</h3>
+      <p>Ogni layer ha l'inviluppo del filtro (<code>F ATK</code>, <code>F DEC</code>, <code>F SUS</code>, <code>F REL</code>) e quello del volume (<code>A ATK</code>, <code>A DEC</code>, <code>A SUS</code>, <code>A REL</code>). Seguono il selettore <strong>L1 / L2 / HYB</strong> e si regolano sia con le manopole sia direttamente sul display 3D.</p>
+    </section>
+
+    <section id="mod" class="doc-section">
+      <h2>8. Modulation Matrix e 3D Analyzer</h2>
+      <h3>Modulation Matrix (MOD)</h3>
+      <p>Collega qualsiasi parametro o controllo espressivo (come <code>CUTOFF</code>, <code>PITCH</code>, <code>MOD WHEEL</code>) a una sorgente: Velocity, Key Track, Modwheel, Slider 1 / 2, inviluppo del filtro, inviluppo del volume, LFO 1, Random o Pitch Wheel. La modulazione può essere in un solo verso o <code>BI-POLAR</code>, con quantità in percentuale, un controller opzionale e la velocità (<code>Speed / Rate</code> in Hz).</p>
       <ol>
-        <li>Open <code>MOD</code> or touch/click the target knob or expressive control you want to modulate.</li>
-        <li>In <code>SOURCES</code>, pick the layer (<code>L1</code>, <code>L2</code>, <code>HYB</code>) and choose a source (such as <code>LFO 1</code> for animated wave motion).</li>
-        <li>Enable with <code>ENABLED</code>, toggle standard or <code>BI-POLAR</code> modulation, and adjust <code>Direct Amount</code> and <code>Speed / Rate (Hz)</code>.</li>
-        <li>Check <code>SUMMARY</code> for an overview of active routings or use <code>CLEAR ALL MODS</code> to reset.</li>
+        <li>Apri <code>MOD</code>, oppure tocca la manopola o il controllo che vuoi modulare.</li>
+        <li>In <code>SOURCES</code> scegli il layer (<code>L1</code>, <code>L2</code>, <code>HYB</code>) e la sorgente (per esempio <code>LFO 1</code> per un movimento ondulato).</li>
+        <li>Accendi con <code>ENABLED</code>, scegli normale o <code>BI-POLAR</code>, regola la quantità e la velocità.</li>
+        <li><code>SUMMARY</code> mostra tutti i collegamenti attivi; <code>CLEAR ALL MODS</code> li toglie tutti.</li>
+      </ol>
+      <h3>3D Analyzer</h3>
+      <p>Il display <strong>3D ANALYZER</strong> cambia vista da solo secondo il modulo che stai regolando, e funziona come superficie di controllo diretta, col mouse sul Mac e col dito su iPad e iPhone.</p>
+      <table>
+        <tr><th>Vista</th><th>Asse X (sinistra / destra)</th><th>Asse Y (su / giù)</th></tr>
+        <tr><td><strong>Filtro a 4 poli</strong></td><td>Cutoff</td><td>Resonance</td></tr>
+        <tr><td><strong>ADSR del filtro e del volume</strong></td><td>A sinistra Attack, al centro Decay, a destra Release</td><td>Al centro Sustain</td></tr>
+        <tr><td><strong>Sample Shaper (INST 1 / 2)</strong></td><td>Astina <code>START</code> (punto di partenza del campione)</td><td>—</td></tr>
+        <tr><td><strong>Kick Shaper</strong></td><td>Decay (lunghezza della cassa)</td><td>Punch (attacco)</td></tr>
+      </table>
+      <div class="callout"><strong>Senza salti:</strong> trascinando su filtro, inviluppi e Kick il valore parte da dove si trova. Tieni premuto <kbd>Shift</kbd> durante il trascinamento sul Mac per una regolazione quattro volte più fine.</div>
+    </section>
+
+    <section id="shaper" class="doc-section">
+      <h2>9. Drum &amp; Sample Shaper e Kick Lab</h2>
+      <p>Il modulo in basso a destra passa a ogni tocco tra <strong>INST 1 (Ciano)</strong>, <strong>INST 2 (Magenta)</strong> e <strong>KICK (Rosso)</strong>.</p>
+      <ul>
+        <li><strong>INST 1 / INST 2:</strong> modella l'attacco e il punto di partenza del campione con <code>BOOST</code>, <code>PUNCH</code>, <code>DECAY</code>, <code>START</code> e l'interruttore <code>1-SHOT</code>.</li>
+        <li><strong>KICK e KICK LAB:</strong> generatore di casse con <code>WARMTH</code>, <code>PUNCH</code>, <code>DECAY</code> e <code>BALLS</code>, per casse profonde e presenti direttamente nel synth.</li>
+      </ul>
+    </section>
+
+    <section id="seq" class="doc-section">
+      <h2>10. Sequencer a 64 step e Urban Drum Lab 8</h2>
+      <p>Il display in alto a destra ospita <strong>32 pad</strong> che si modificano con clic e trascinamento. Premi <code>64-SEQ</code> per aprire la matrice completa: 3 tracce (<code>TRK 1</code> Ciano, <code>TRK 2</code> Magenta, <code>TRK 3</code> batteria), fino a 8 banchi <code>A–H</code> (512 step), corsie per ogni step (<code>GATE</code>, <code>VEL</code>, <code>PITCH</code>, <code>OCT</code>, <code>CUTOFF</code>, <code>RES</code>), <code>MUTE</code>, <code>∞ GENERATE</code>, <code>COPY / PASTE</code> e l'esportazione <code>DRAG MIDI</code> / <code>DRAG WAV</code>.</p>
+      <p>La batteria ha quattro macchine, ognuna con i suoi pattern:</p>
+      <div class="bank-grid">
+        <div class="bank-card analog"><strong>ANALOG 8</strong><span>Caldo, rotondo, organico.</span></div>
+        <div class="bank-card hybrid"><strong>HYBRID PULSE</strong><span>Sub da club, attacchi densi, saturazione.</span></div>
+        <div class="bank-card modular"><strong>MODULAR PERC</strong><span>Percussioni semi-modulari, FM granulosa, industriale.</span></div>
+        <div class="bank-card fm"><strong>FM DRUMS</strong><span>Attacchi precisi per techno ed electro.</span></div>
+      </div>
+      <p>Nell'<strong>Urban Drum Lab 8</strong> (8 canali, 73 controlli, Beat Roll da <code>1/8</code> a <code>1/64</code>, <code>HH CHOKE</code>, <code>MAP</code> / <code>DEL MAP</code>, <code>M</code>, <code>S</code>, <code>ARP</code> indipendente a tempo, <code>G+ACC</code>, <code>W</code> e Insert Drive) modelli ogni canale dal vivo.</p>
+      <h3>Cambio preset e lucchetto del DRUM LAB</h3>
+      <p>Ogni preset porta la sua sequenza (step del 64-SEQ, banchi A–H, MIDI FEDELE) e la sua batteria. Quello che il preset non contiene si azzera: non resta niente del preset di prima.</p>
+      <p>Il <strong>lucchetto del DRUM LAB</strong> decide cosa succede alla batteria quando cambi preset:</p>
+      <ul>
+        <li><strong>LOCK (chiuso):</strong> la batteria che stai suonando resta accesa anche cambiando preset o con INIT, con lo stesso pattern, gli stessi suoni e lo stesso volume del canale DRUM nel MIXER. Si ferma solo quando la fermi tu. È il modo per ascoltare i preset uno dopo l'altro sopra la stessa batteria.</li>
+        <li><strong>OPEN (aperto):</strong> cambiando preset la batteria si azzera e resta solo quella che il preset contiene. I preset senza batteria partono senza.</li>
+        <li>Il lucchetto resta come l'hai lasciato, anche chiudendo la finestra del DRUM LAB.</li>
+      </ul>
+    </section>
+
+    <section id="midi" class="doc-section">
+      <h2>11. MIDI FEDELE, AUTO SOUND, campioni e tastiere</h2>
+      <ul>
+        <li><strong>LOAD MIDI</strong> (oppure trascina un file .mid nel 64-SEQ) su <strong>INST 1</strong> o <strong>INST 2</strong>: la barra <strong>FEDELE</strong> suona il file com'è, con accordi, durate, velocity, pedale, pitch bend ed espressione, con precisione al campione. Gli step ne mostrano un'anteprima.</li>
+        <li><strong>Un solo orologio:</strong> con la DAW in play, 64-SEQ e lettore seguono la sua posizione (loop, salti e cambi di tempo compresi). Con la DAW ferma partono insieme da <code>PLAY</code>. Lo swing ritarda gli step in levare.</li>
+        <li>Tocca <strong>FEDELE</strong> per passare agli step; se modifichi gli step il lettore va in pausa. <code>CLEAR</code> cancella anche il MIDI caricato sulla traccia.</li>
+        <li><strong>GATE e RATE con il MIDI FEDELE:</strong> con il GATE sotto il 100% il suono viene tagliato a tempo, con rampe morbide e senza click. Il RATE sceglie la velocità dei tagli (1/8, 1/16, 1/32...). Note e durate del file restano quelle originali. All'import il GATE torna al 99%, cioè nessun taglio.</li>
+        <li><strong>Generatori:</strong> nel 64-SEQ <code>EUCLID</code>, <code>P-LOCK</code>, <code>MODULR</code> e <code>DRUM-8</code> stanno in basso accanto alle 4 macchine della batteria. Ogni GENERATE si annulla e si ripete con i tasti accanto a <code>COPY / PASTE</code>.</li>
+        <li><strong>AUTO SOUND</strong> (sotto GENERATE): all'import sceglie lo strumento adatto (basso, pad, accordi, melodia, arpeggio...). Se il nome del file è quello di uno strumento della libreria (per esempio <em>ONYX LADDER BASS.mid</em>) carica proprio quello.</li>
+        <li><strong>URBAN SAMPLE LIBRARY:</strong> 102 strumenti in 10 categorie nel database di INST 1 / INST 2 (etichette REAL REC e URBAN FORGE). Scegliendo uno strumento, la sua sequenza della raccolta <strong>URBAN MIDI 102</strong> si scrive da sola nel sequencer (INST 1 su TRACK 1, INST 2 su TRACK 2, con il suo BPM): premi PLAY per sentirla. La sequenza di prima si riprende con il tasto annulla del 64-SEQ. Con AUTO SOUND spento non succede; i tuoi preset e strumenti restano come sono.</li>
+        <li><strong>La tastiera al punto giusto:</strong> caricando un preset o uno strumento, la tastiera si sposta da sola dove suona quello strumento: un basso in basso, un lead più in alto. Se la sposti tu, quella posizione resta per quel preset.</li>
+        <li><strong>Tastiere e RIBBON:</strong> il tasto <code>URB</code> cambia tastiera a ogni tocco (CLASSIC, DARK, CYBER, URBAN, RIBBON). Il <strong>RIBBON</strong> è una striscia continua: fai scorrere il dito e suona solo le note della scala, quindi niente note sbagliate anche scorrendo liberamente. A sinistra ci sono <code>BUS</code> (tutto, oppure uno solo tra INST 1, INST 2, OSC, DRUM e PAULI), <code>KEY</code> (AUTO, C...B) e <code>SCALE</code> (AUTO, MAJOR, MINOR, DORIAN, PHRYGIAN, MAJ PENT, MIN PENT, HARM MIN, BLUES, CHROM). In AUTO tonalità e scala vengono dalla sequenza caricata.</li>
+        <li><strong>Ordinare strumenti e preset:</strong> nel DATABASE di INST 1 / INST 2, come nel browser dei preset, la maniglia <strong>≡</strong> a destra di ogni riga sposta le voci. Le frecce <code>&lt;</code> <code>&gt;</code> di INST 1 / INST 2 seguono quell'ordine e restano nella sezione in cui sei.</li>
+      </ul>
+    </section>
+
+    <section id="arp" class="doc-section">
+      <h2>12. Arpeggiatore e performance</h2>
+      <ul>
+        <li><strong>Tempo indipendente:</strong> <code>ARP BPM</code>, <code>TAP</code> e <code>DIVIDE</code> lavorano separati dal 64-SEQ, oppure agganciati al tempo della DAW quando la sincronizzazione è attiva nelle impostazioni.</li>
+        <li><strong>Modalità:</strong> UP, DOWN, UP+DOWN, RANDOM, ASSIGN, con <code>OCT</code> (1–3) e <code>REP</code> (1–4).</li>
+        <li><strong>Performance:</strong> <code>UNISON</code> e <code>DETUNE</code>, <code>HOLD</code>, <code>OCTAVE</code>, <code>XY</code> pad e i tasti <code>DRAG MIDI</code> / <code>DRAG WAV</code> per trascinare pattern e audio direttamente nella DAW.</li>
+      </ul>
+    </section>
+
+    <section id="fx" class="doc-section">
+      <h2>13. Urban Equalizer, Drum 8 Console, FX e limiter</h2>
+      <p>L'<strong>Urban Equalizer</strong> a 6 bande, senza latenza e con stadio valvolare (<code>TUBE</code>), lavora su <code>BUS: INST</code> o <code>BUS: DRUM</code>. Su <code>DRIFT</code>, <code>D-GLUE</code> e <code>SC</code> trascini direttamente per regolare la percentuale.</p>
+      <p>La <strong>Drum 8 Console</strong> ha 8 fader con <code>LEVEL</code>, <code>WARM / TONE</code>, <code>PUNCH</code>, <code>M</code> e <code>S</code>.</p>
+      <p>Il <strong>doppio FX</strong> (FX 1 e FX 2) ha 12 algoritmi stereo: Ping-Pong Delay, Warm BBD Delay, Chorus Ensemble, Jet Flanger, Phaser a 6 stadi, filtro passa-alto risonante, Overdrive caldo, Rotary Speaker e 4 riverberi (Spring, Room, Hall, Super Plate). In uscita ci sono il de-zipper, il DC Blocker e il <strong>limiter a -0,2 dB</strong>, che si accende dal pannello frontale.</p>
+    </section>
+
+    <section id="mixer" class="doc-section">
+      <h2>14. URBAN MIXER</h2>
+      <p>Il tasto <code>MIXER</code> (colonna in radica a destra, sotto MOD) apre il mixer al posto del rack. Ogni canale ha un fader in dB, il VU, <code>M</code> (mute) e <code>S</code> (solo).</p>
+      <ul>
+        <li><strong>STRUMENTI:</strong> INST 1, INST 2, OSC (oscillatori digitali), PAULI e DRUM.</li>
+        <li><strong>CHI SUONA:</strong> TASTIERA (le note che suoni tu o che arrivano via MIDI), SEQ 1 e SEQ 2 (le tracce del sequencer e il MIDI FEDELE). Così puoi tenere il sequencer più basso di quello che suoni dal vivo, anche sullo stesso strumento.</li>
+        <li><strong>MASTER:</strong> volume generale, prima del limiter (anche a +6 dB l'uscita resta protetta).</li>
+        <li><strong>SOLO:</strong> si sente ciò che è in SOLO come strumento oppure come "chi suona": SOLO su SEQ 1 fa sentire tutto quello che suona la traccia 1.</li>
+        <li><strong>Fader:</strong> doppio clic (o <kbd>Alt</kbd> + clic) = 0 dB; <kbd>Shift</kbd> mentre trascini = movimento fine; <code>RESET</code> riporta tutto a 0 dB. La rotella del mouse o il trackpad muovono un fader solo con la freccia sopra il fader e con un movimento deciso: un tocco leggero o lo scorrimento per inerzia non lo spostano.</li>
+        <li><strong>Il mixer è il tuo banco:</strong> cambiando preset, fader, MUTE e SOLO restano dove li hai messi. Cambiano solo se apri un preset salvato con un tuo bilanciamento. Il progetto della DAW si riapre con il mixer com'era, e i fader si possono automatizzare dalla DAW.</li>
+      </ul>
+    </section>
+
+    <section id="midimap" class="doc-section">
+      <h2>15. MIDI MAP (CC a 7 bit e NRPN a 14 bit)</h2>
+      <ol>
+        <li>Premi <code>MIDI MAP</code> nella barra superiore: tutti i controlli che si possono collegare si illuminano.</li>
+        <li>Tocca il controllo che vuoi e muovi una manopola del controller (USB o Bluetooth MIDI).</li>
+        <li>Il collegamento si salva da solo. In <strong>HYB</strong> i controlli dei due layer (filtro, LFO, ADSR e Shaper) muovono Layer 1 e Layer 2 insieme.</li>
+        <li>Si collegano anche il <strong>MIXER</strong> (fader, MUTE e SOLO di ogni canale: il fader del controller ha la stessa corsa di quello sullo schermo), gli <strong>step</strong> del 64-SEQ (sulla pagina DRUM agiscono sul canale scelto: KICK, SNARE...), i 4 tasti delle macchine del <strong>DRUM LAB</strong> con il lucchetto, i tasti dei canali della pagina DRUM e i tasti <code>&lt;</code> <code>&gt;</code> che cambiano il suono di ogni canale.</li>
+        <li>I tasti del controller funzionano sia momentanei (premi e lasci) sia a interruttore: ogni pressione accende o spegne.</li>
+        <li><code>CLEAR CC</code> toglie i collegamenti.</li>
       </ol>
     </section>
 
-    <section id="seq-drum" class="doc-section">
-      <h2>6. 64-Step Sequencer &amp; Urban Drum Lab 8</h2>
-      <p>From the <strong>Mini-Sequencer</strong> you can isolate <em>Inst 1</em>, <em>Inst 2</em>, or <em>Drum</em>, edit up to 32 steps/channels via touch or mouse, and read active drum voices via color markers on <em>Track 3 (Drum)</em>. The <strong>64-Step Live Sequencer</strong> (3 tracks, up to 8 banks <code>A–H</code> for 512 steps with live <code>T1/T2/T3</code> tracking, <code>AUTO</code>/manual mode, <code>∞ GENERATE</code>, <code>DRAG MIDI</code> / <code>DRAG WAV</code> export, continuous drag painting, <code>COPY/PASTE</code>, and <code>LOCK</code>) features four rhythm banks:</p>
-      <div class="bank-grid">
-        <div class="bank-card analog"><strong>ANALOG 8</strong><span>Warm, round, and organic analog feel.</span></div>
-        <div class="bank-card hybrid"><strong>HYBRID PULSE</strong><span>Club sub-punch, dense transients, and overdrive.</span></div>
-        <div class="bank-card modular"><strong>MODULAR PERC</strong><span>Semi-modular percussion, gritty FM, and industrial.</span></div>
-        <div class="bank-card fm"><strong>FM DRUMS</strong><span>Surgical transients for modern techno and electro.</span></div>
-      </div>
-      <p>In <strong>Urban Drum Lab 8</strong> (8 channels, 73 controls, Beat Roll <code>1/8</code>–<code>1/64</code>, <code>HH CHOKE</code>, <code>MAP</code>/<code>DEL MAP</code>, <code>M</code>, <code>S</code>, tempo-synced independent <code>ARP</code> even while playing keyboard leads over the sequencer, <code>G+ACC</code>, <code>W</code>, and Insert Drive) you can shape every drum channel live.</p>
-    </section>
-
-    <section id="eq-fx" class="doc-section">
-      <h2>7. Urban Equalizer, Drum 8 Console &amp; Dual FX</h2>
-      <p>The zero-latency 6-band <strong>Urban Equalizer</strong> with tube stage (<code>TUBE</code>) switches between <code>BUS: INST</code> and <code>BUS: DRUM</code>, letting you drag directly inside <code>DRIFT</code>, <code>D-GLUE</code>, and <code>SC</code> for on-screen percentage adjustment, alongside the 8-fader <strong>Drum 8 Console</strong> (<code>LEVEL</code>, <code>WARM / TONE</code>, <code>PUNCH</code> with <code>M</code>/<code>S</code>) and <strong>Dual FX</strong> with <code>-0.2 dB</code> Master Limiter.</p>
-    </section>
-
     <section id="settings" class="doc-section">
-      <h2>8. Settings, AUv3 &amp; Support</h2>
-      <p>Full access to <code>ADVANCED</code>, <code>CONFIGURATION</code> (buffer size, sample rate, Ableton Link), <code>MIDI</code>, <code>SHARE</code>, <code>MANUAL</code>, and <code>ABOUT</code>, plus direct in-app <code>CONTACT US FOR HELP</code> and <code>VISIT STORE / RATE</code> buttons.</p>
-      <div class="placeholder-note">Official web/contact details placeholder: update website, support email, and social links before going live.</div>
+      <h2>16. Impostazioni e supporto</h2>
+      <p>L'icona ingranaggio in alto a destra apre sei pannelli: <code>ADVANCED</code>, <code>CONFIGURATION</code>, <code>MIDI</code>, <code>SHARE</code>, <code>MANUAL</code> e <code>ABOUT</code>. Lì trovi:</p>
+      <ul>
+        <li><strong>Modo di suonare:</strong> Retrigger o Legato, modo polifonico, LFO triangolare o quadro, contorno Classic o Clean, estensione del Pitch Bend e curve di Velocity, Aftertouch e ModWheel.</li>
+        <li><strong>Audio e sincronizzazione:</strong> <strong>Ableton Link / Host Sync</strong> (segue il BPM della DAW in tempo reale), <strong>Silent Preset</strong> (spegne subito le voci al cambio preset, senza click), <strong>Minimal Signal</strong> (toglie il drive in più per un segnale pulitissimo), audio in background e controllo di buffer e frequenza di campionamento.</li>
+        <li><strong>MIDI e Bluetooth:</strong> canali MIDI in ingresso e in uscita, salvataggio e caricamento delle mappe CC, MIDI Panic e <code>BT Connect</code> per collegare un controller Bluetooth MIDI.</li>
+        <li><strong>File e condivisione:</strong> accesso rapido alle cartelle dei preset e delle mappe CC, esportazione e condivisione di preset, banchi e mappe.</li>
+        <li><strong>Manuale e informazioni:</strong> questo manuale dentro il plugin (si stampa in PDF con <kbd>Cmd</kbd> + <kbd>P</kbd>), i tasti <code>CONTACT US FOR HELP</code> e <code>VISIT STORE / RATE</code>.</li>
+      </ul>
+      <div class="callout"><strong>Supporto:</strong> <a href="mailto:support@urbanaudiomusic.com">support@urbanaudiomusic.com</a></div>
+    </section>
+
+    <section id="credits" class="doc-section">
+      <h2>17. Crediti dei campioni</h2>
+      <ul>
+        <li>MTG Solo Saxophones, Music Technology Group, Universitat Pompeu Fabra (CC BY 4.0): sax tenore e soprano.</li>
+        <li>Karoryfer Samples (Weresax, Bear Sax) e Versilian Studios VSCO 2 Community Edition: CC0.</li>
+        <li>University of Iowa Electronic Music Studios, Musical Instrument Samples: violino e tromba.</li>
+        <li>Strumenti URBAN FORGE: sintesi originale Urban Audio Music.</li>
+      </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    UrbanSynth X V3.5 • Urban Audio Music • Official User Manual
+    UrbanSynth X V3.5 • Urban Audio Music • Manuale utente ufficiale • Edizione del 16 dicembre 2026<br />
+    <span class="edition">Edizione precedente: <a href="Manuale Utente UrbanSynth X V3.5 (IT).pdf">PDF V3.5 di novembre 2026</a></span>
   </footer>
 </body>
 </html>
