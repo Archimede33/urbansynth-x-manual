@@ -274,9 +274,9 @@
 
   <main class="container">
     <div class="hero">
-      <div class="hero-kicker">Urban Audio Music • Edizione del 16 dicembre 2026</div>
+      <div class="hero-kicker">Urban Audio Music • Edizione del 19 dicembre 2026</div>
       <h1>UrbanSynth X V3.5 — Guida completa</h1>
-      <p>Sintetizzatore ibrido polifonico a 32 voci: due layer (campioni e oscillatori PolyBLEP), filtro risonante a 4 poli, Modulation Matrix, sequencer a 64 step con il lettore MIDI FEDELE, Urban Drum Lab 8, URBAN MIXER, Urban Equalizer, doppio FX e una libreria di preset in 29 sezioni.</p>
+      <p>Sintetizzatore ibrido polifonico a 32 voci (48 sul Mac): due layer (campioni e oscillatori PolyBLEP), filtro risonante a 4 poli, Modulation Matrix, sequencer a 64 step con il lettore MIDI FEDELE, Urban Drum Lab 8, URBAN MIXER, Urban Equalizer, doppio FX e una libreria di preset in 29 sezioni.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="urbansynth-x-manuale-it-2026-12.pdf" target="_blank" rel="noopener">Apri il manuale in PDF</a>
         <a class="btn-secondary" href="urbansynth-x-manuale-it-2026-12.pdf" download>Scarica il PDF</a>
@@ -311,7 +311,7 @@
       <h2>1. Introduzione e architettura</h2>
       <p><strong>UrbanSynth X V3.5</strong> unisce la riproduzione di campioni (WAV, AIFF, MP3, FLAC) e due oscillatori digitali PolyBLEP anti-aliasing, con lo stesso motore su macOS, iPadOS e iOS.</p>
       <ul>
-        <li><strong>Motore Dual-Layer (32 voci):</strong> due layer indipendenti (<em>INST 1 Ciano</em> e <em>INST 2 Magenta</em>) e la modalità combinata <em>HYB</em>. Ogni layer ha campioni, oscillatori PolyBLEP con Hard Sync, filtro a 4 poli, inviluppi ADSR e Modulation Matrix.</li>
+        <li><strong>Motore Dual-Layer (32 voci, 48 sul Mac):</strong> due layer indipendenti (<em>INST 1 Ciano</em> e <em>INST 2 Magenta</em>) e la modalità combinata <em>HYB</em>. Ogni layer ha campioni, oscillatori PolyBLEP con Hard Sync, filtro a 4 poli, inviluppi ADSR e Modulation Matrix.</li>
         <li><strong>Sequencer a 64 step su 3 tracce:</strong> <em>TRK 1</em> (INST 1), <em>TRK 2</em> (INST 2) e <em>TRK 3</em> (batteria), fino a 8 banchi concatenati (<code>A–H</code>, 512 step), <code>∞ GENERATE</code>, esportazione <code>DRAG MIDI</code> / <code>DRAG WAV</code> e il lettore <strong>MIDI FEDELE</strong>, che suona un file MIDI esattamente com'è.</li>
         <li><strong>Urban Drum Lab 8:</strong> batteria a 8 canali (400 suoni, 73 controlli in tempo reale) con la <strong>Drum 8 Console</strong> a 8 fader e l'<strong>Urban Equalizer</strong> a 6 bande con stadio valvolare.</li>
         <li><strong>URBAN MIXER:</strong> un fader, MUTE e SOLO per ogni strumento e per chi suona (tastiera, SEQ 1, SEQ 2), più il MASTER.</li>
@@ -329,11 +329,17 @@
 
     <section id="nav" class="doc-section">
       <h2>3. Navigazione, zoom e iPhone</h2>
-      <p>La colonna in radica a destra dà accesso immediato a <code>PANIC</code>, <code>KEYS</code> (tastiera a più livelli, o a tutto schermo sui dispositivi touch), <code>CYB</code> / <code>URB</code> (temi Cyber e Urban), <code>XY</code>, <code>SEQ</code>, <code>DRM</code>, <code>MOD</code> e <code>MIXER</code>, insieme al sistema unico di zoom e scorrimento.</p>
+      <p>La colonna in radica a destra dà accesso immediato a <code>PAULI</code>, <code>KEYS</code> (tastiera a più livelli, o a tutto schermo sui dispositivi touch), <code>CYB</code> / <code>URB</code> (il modello di tastiera), <code>XY</code>, <code>SEQ</code>, <code>DRM</code>, <code>MOD</code> e <code>MIXER</code>. Sotto c'è il <strong>cursore laterale</strong>, il sistema unico di scorrimento e zoom. La barra in alto, questa colonna e la tastiera restano sempre ferme: scorre solo il rack.</p>
+      <ul>
+        <li><strong>Su e giù:</strong> scorri il rack (alto 2140 punti dell'app: lo schermo, con la tastiera aperta, ne mostra circa un quarto). Tocca il binario e il rack salta lì. L'altezza del cursore dice quanta parte vedi.</li>
+        <li><strong>A destra e a sinistra, come un crossfader:</strong> a destra ingrandisci fino a 2,2 volte, a sinistra torni alla vista intera. Uno spostamento pari al 3% della larghezza dell'app aggiunge una volta di zoom. Il cursore si stringe e va a destra: mostra lo zoom.</li>
+        <li><strong>In diagonale:</strong> scorri e ingrandisci nello stesso gesto. Il cursore ha la precedenza su tutto e risponde dal primo tocco.</li>
+        <li><strong>Due dita sul rack:</strong> zoom fino a 2,15 volte, con il punto tra le dita che resta sotto le dita; un dito su uno spazio vuoto, sul legno o sul titolo di un pannello sposta la pagina. Sul grafico dell'equalizzatore due dita cambiano la Q della banda.</li>
+      </ul>
       <ul>
         <li><strong>Sul Mac:</strong> la rotella del mouse o il trackpad fanno scorrere il rack nella fascia del cursore laterale, a destra. Manopole e cursori non si muovono con la rotella: si trascinano. Tieni premuto <kbd>Shift</kbd> mentre trascini per la regolazione fine.</li>
         <li><strong>iPhone, spostarsi tra i moduli:</strong> fai scorrere il dito negli spazi in radica tra i moduli, oppure usa la barra di scorrimento a destra, per non toccare i controlli per sbaglio. Lo scorrimento si blocca mentre stai regolando un controllo.</li>
-        <li><strong>iPhone, zoom del sequencer:</strong> nel sequencer a 64 step usa il controllo <code>ZOOM / PAN</code> in basso a destra.</li>
+        <li><strong>Zoom del sequencer:</strong> nel sequencer a 64 step allarga e stringi con due dita su tutta la pagina; mentre lo fai, i passi non si accendono.</li>
         <li><strong>iPhone, Drum Lab in verticale:</strong> ruota l'iPhone in verticale per vedere bene tutti gli 8 canali (KICK, SNARE...).</li>
       </ul>
     </section>
@@ -448,8 +454,10 @@
         <li>Apri <code>MOD</code>, oppure tocca la manopola o il controllo che vuoi modulare.</li>
         <li>In <code>SOURCES</code> scegli il layer (<code>L1</code>, <code>L2</code>, <code>HYB</code>) e la sorgente (per esempio <code>LFO 1</code> per un movimento ondulato).</li>
         <li>Accendi con <code>ENABLED</code>, scegli normale o <code>BI-POLAR</code>, regola la quantità e la velocità.</li>
-        <li><code>SUMMARY</code> mostra tutti i collegamenti attivi; <code>CLEAR ALL MODS</code> li toglie tutti.</li>
+        <li><code>SUMMARY</code> mostra tutti i collegamenti attivi, con il nome vero di ogni comando; <code>CLEAR ALL MODS</code> li toglie tutti.</li>
       </ol>
+      <p><strong>La destinazione è l'ultimo comando che tocchi:</strong> il suo nome si illumina in alto per 2 secondi quando apri <code>MOD</code> e ogni volta che cambia, e resta anche se chiudi e riapri la finestra. Con <code>MOD</code> aperta anche <code>PITCH WHEEL</code> e <code>MOD WHEEL</code> diventano destinazioni. La finestra si sposta trascinandola e resta sopra MIXER, 64-SEQ, DRUM LAB, XY e PAULI.</p>
+      <p><strong>Per imparare in fretta:</strong> una modulazione alla volta (parti da <code>CUTOFF</code> con <code>LFO 1</code>); alza <code>AMOUNT</code> da 0, piano: il 20–30% basta quasi sempre; <code>BI-POLAR</code> acceso per i movimenti che vanno e vengono; guarda la scia ciano sul comando; <code>ENABLED</code> spegne un collegamento senza perderlo.</p>
       <h3>3D Analyzer</h3>
       <p>Il display <strong>3D ANALYZER</strong> cambia vista da solo secondo il modulo che stai regolando, e funziona come superficie di controllo diretta, col mouse sul Mac e col dito su iPad e iPhone.</p>
       <table>
@@ -473,7 +481,7 @@
 
     <section id="seq" class="doc-section">
       <h2>10. Sequencer a 64 step e Urban Drum Lab 8</h2>
-      <p>Il display in alto a destra ospita <strong>32 pad</strong> che si modificano con clic e trascinamento. Premi <code>64-SEQ</code> per aprire la matrice completa: 3 tracce (<code>TRK 1</code> Ciano, <code>TRK 2</code> Magenta, <code>TRK 3</code> batteria), fino a 8 banchi <code>A–H</code> (512 step), corsie per ogni step (<code>GATE</code>, <code>VEL</code>, <code>PITCH</code>, <code>OCT</code>, <code>CUTOFF</code>, <code>RES</code>), <code>MUTE</code>, <code>∞ GENERATE</code>, <code>COPY / PASTE</code> e l'esportazione <code>DRAG MIDI</code> / <code>DRAG WAV</code>.</p>
+      <p>Il display in alto a destra ospita <strong>32 pad</strong> che si modificano con clic e trascinamento. Premi <code>64-SEQ</code> per aprire la matrice completa: 3 tracce (<code>TRK 1</code> Ciano, <code>TRK 2</code> Magenta, <code>TRK 3</code> batteria), fino a 8 banchi <code>A–H</code> (512 step), corsie per ogni step (<code>GATE</code>, <code>VEL</code>, <code>PITCH</code>, <code>OCT</code>, <code>CUTOFF</code>, <code>RES</code>), <code>MUTE</code>, <code>∞ GENERATE</code>, <code>COPY / PASTE</code> e, sul Mac, l'esportazione <code>DRAG MIDI</code> / <code>DRAG WAV</code>. Il <code>GATE</code> agisce su TRK 1 e TRK 2: la batteria non passa dal GATE e suona sempre intera; la lunghezza dei colpi la decide il <code>DECAY</code> del DRUM LAB.</p>
       <p>La batteria ha quattro macchine, ognuna con i suoi pattern:</p>
       <div class="bank-grid">
         <div class="bank-card analog"><strong>ANALOG 8</strong><span>Caldo, rotondo, organico.</span></div>
@@ -498,7 +506,7 @@
         <li><strong>LOAD MIDI</strong> (oppure trascina un file .mid nel 64-SEQ) su <strong>INST 1</strong> o <strong>INST 2</strong>: la barra <strong>FEDELE</strong> suona il file com'è, con accordi, durate, velocity, pedale, pitch bend ed espressione, con precisione al campione. Gli step ne mostrano un'anteprima.</li>
         <li><strong>Un solo orologio:</strong> con la DAW in play, 64-SEQ e lettore seguono la sua posizione (loop, salti e cambi di tempo compresi). Con la DAW ferma partono insieme da <code>PLAY</code>. Lo swing ritarda gli step in levare.</li>
         <li>Tocca <strong>FEDELE</strong> per passare agli step; se modifichi gli step il lettore va in pausa. <code>CLEAR</code> cancella anche il MIDI caricato sulla traccia.</li>
-        <li><strong>GATE e RATE con il MIDI FEDELE:</strong> con il GATE sotto il 100% il suono viene tagliato a tempo, con rampe morbide e senza click. Il RATE sceglie la velocità dei tagli (1/8, 1/16, 1/32...). Note e durate del file restano quelle originali. All'import il GATE torna al 99%, cioè nessun taglio.</li>
+        <li><strong>GATE e RATE con il MIDI FEDELE:</strong> su TRK 1 e TRK 2, con il GATE sotto il 100% il suono viene tagliato a tempo, con rampe morbide e senza click. Il RATE sceglie la velocità dei tagli (1/8, 1/16, 1/32...). Note e durate del file restano quelle originali. All'import il GATE torna al 99%, cioè nessun taglio.</li>
         <li><strong>Generatori:</strong> nel 64-SEQ <code>EUCLID</code>, <code>P-LOCK</code>, <code>MODULR</code> e <code>DRUM-8</code> stanno in basso accanto alle 4 macchine della batteria. Ogni GENERATE si annulla e si ripete con i tasti accanto a <code>COPY / PASTE</code>.</li>
         <li><strong>AUTO SOUND</strong> (sotto GENERATE): all'import sceglie lo strumento adatto (basso, pad, accordi, melodia, arpeggio...). Se il nome del file è quello di uno strumento della libreria (per esempio <em>ONYX LADDER BASS.mid</em>) carica proprio quello.</li>
         <li><strong>URBAN SAMPLE LIBRARY:</strong> 102 strumenti in 10 categorie nel database di INST 1 / INST 2 (etichette REAL REC e URBAN FORGE). Scegliendo uno strumento, la sua sequenza della raccolta <strong>URBAN MIDI 102</strong> si scrive da sola nel sequencer (INST 1 su TRACK 1, INST 2 su TRACK 2, con il suo BPM): premi PLAY per sentirla. La sequenza di prima si riprende con il tasto annulla del 64-SEQ. Con AUTO SOUND spento non succede; i tuoi preset e strumenti restano come sono.</li>
@@ -513,8 +521,11 @@
       <ul>
         <li><strong>Tempo indipendente:</strong> <code>ARP BPM</code>, <code>TAP</code> e <code>DIVIDE</code> lavorano separati dal 64-SEQ, oppure agganciati al tempo della DAW quando la sincronizzazione è attiva nelle impostazioni.</li>
         <li><strong>Modalità:</strong> UP, DOWN, UP+DOWN, RANDOM, ASSIGN, con <code>OCT</code> (1–3) e <code>REP</code> (1–4).</li>
-        <li><strong>Performance:</strong> <code>UNISON</code> e <code>DETUNE</code>, <code>HOLD</code>, <code>OCTAVE</code>, <code>XY</code> pad e i tasti <code>DRAG MIDI</code> / <code>DRAG WAV</code> per trascinare pattern e audio direttamente nella DAW.</li>
+        <li><strong>Performance:</strong> <code>UNISON</code> e <code>DETUNE</code>, <code>HOLD</code>, <code>OCTAVE</code>, <code>XY</code> pad e, sul Mac, i tasti <code>DRAG MIDI</code> / <code>DRAG WAV</code> per trascinare pattern e audio direttamente nella DAW (su iPad e iPhone il sistema non permette di trascinare file fuori da un'app).</li>
       </ul>
+      <h3>PAULI AETHER</h3>
+      <p>Il tasto <code>PAULI</code> apre la sua pagina, grande quanto l'app: suoni con il dito, come un theremin. <strong>Asse X</strong>: tre ottave, da Do3 a Do6 (130,8–1046,5 Hz), secondo f = 440 · 2<sup>(n − 69)/12</sup>. <strong>Asse Y</strong>: il volume cresce di circa 14 dB, con il vibrato a 5,8 Hz da ±7 a ±33 cent. La nota scivola con una costante di tempo di 29 ms. <code>FREE</code> / <code>SCALE</code> (Do minore naturale), <code>AETHER+</code> (seconda armonica in quadratura stereo), <code>SUB</code> (ottava sotto), <code>SPACE</code> (echi incrociati a 0,34 e 0,46 s), <code>TUBE</code>, <code>DRONE</code>, <code>LVL</code> fino al 150%.</p>
+      <p class="callout"><strong>Un'idea nata sul palco.</strong> Il PAULI è un'intuizione della moglie di Urbano: nei live suona con lui lo strumento vero, quello che il PAULI imita con il dito, e gli ha suggerito di portarlo anche dentro l'app. Grazie!</p>
     </section>
 
     <section id="fx" class="doc-section">
@@ -574,8 +585,8 @@
   </main>
 
   <footer class="site-footer">
-    UrbanSynth X V3.5 • Urban Audio Music • Manuale utente ufficiale • Edizione del 16 dicembre 2026<br />
-    <span class="edition">Edizione precedente: <a href="Manuale Utente UrbanSynth X V3.5 (IT).pdf">PDF V3.5 di novembre 2026</a></span>
+    UrbanSynth X V3.5 • Urban Audio Music • Manuale utente ufficiale • Edizione del 19 dicembre 2026<br />
+    <span class="edition">Edizione precedente: <a href="manuale-v3-5-novembre-2026-it.pdf">PDF V3.5 di novembre 2026</a></span>
   </footer>
 </body>
 </html>
