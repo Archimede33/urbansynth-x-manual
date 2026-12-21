@@ -274,7 +274,7 @@
 
   <main class="container">
     <div class="hero">
-      <div class="hero-kicker">Urban Audio Music • Edizione del 19 dicembre 2026</div>
+      <div class="hero-kicker">Urban Audio Music • Edizione del 21 dicembre 2026</div>
       <h1>UrbanSynth X V3.5 — Guida completa</h1>
       <p>Sintetizzatore ibrido polifonico a 32 voci (48 sul Mac): due layer (campioni e oscillatori PolyBLEP), filtro risonante a 4 poli, Modulation Matrix, sequencer a 64 step con il lettore MIDI FEDELE, Urban Drum Lab 8, URBAN MIXER, Urban Equalizer, doppio FX e una libreria di preset in 29 sezioni.</p>
       <div class="hero-actions">
@@ -352,6 +352,7 @@
       <ul>
         <li><strong>Tasti:</strong> <code>NEW PRESET</code>, <code>RANDOM PRESET</code>, <code>RENAME PRESET</code>, <code>DELETE PRESET</code>, <code>COPY PRESET</code>, <code>PASTE PRESET</code>, <code>NEW BANK</code>, <code>RENAME BANK</code>, <code>DELETE BANK</code>.</li>
         <li><strong>Menu del preset</strong> (clic destro): salva o sovrascrivi, rinomina, copia e incolla il suono, elimina (cestino), apri la cartella dei preset nel Finder.</li>
+        <li><strong>Su iPad e iPhone</strong> lo stesso menu si apre tenendo il dito fermo su un preset per mezzo secondo: lì c'è <code>ELIMINA PRESET</code>. Sull'iPad, sull'iPhone e nell'app del Mac App Store il preset eliminato non si cancella del tutto: viene spostato in una cartella di sicurezza dell'app.</li>
         <li><strong>Spostare un preset nell'elenco:</strong> ogni riga ha a destra la maniglia <strong>≡</strong>. Toccala e trascina: una linea azzurra mostra dove lo lasci. L'ordine resta salvato.</li>
         <li><strong>Spostare un preset in un'altra sezione:</strong> trascinalo su una sezione a sinistra. Il plugin aggiunge al nome la sigla della sezione (per esempio <code>GT</code>). Lasciandolo su <strong>USER BANK</strong> la sigla si toglie.</li>
       </ul>
@@ -449,15 +450,15 @@
     <section id="mod" class="doc-section">
       <h2>8. Modulation Matrix e 3D Analyzer</h2>
       <h3>Modulation Matrix (MOD)</h3>
-      <p>Collega qualsiasi parametro o controllo espressivo (come <code>CUTOFF</code>, <code>PITCH</code>, <code>MOD WHEEL</code>) a una sorgente: Velocity, Key Track, Modwheel, Slider 1 / 2, inviluppo del filtro, inviluppo del volume, LFO 1, Random o Pitch Wheel. La modulazione può essere in un solo verso o <code>BI-POLAR</code>, con quantità in percentuale, un controller opzionale e la velocità (<code>Speed / Rate</code> in Hz).</p>
+      <p>Collega qualsiasi parametro o controllo espressivo (come <code>CUTOFF</code>, <code>PITCH</code>, <code>MOD WHEEL</code>) a una sorgente: Forza tasto (la forza con cui premi il tasto), Key Track, Modwheel, Slider 1 / 2, inviluppo del filtro, inviluppo del volume, LFO 1, Random o Pitch Wheel. La modulazione può essere in un solo verso o <code>BI-POLAR</code>, con la quantità in percentuale (<code>AMOUNT</code>), una guida facoltativa (<code>AMOUNT GUIDATO DA</code>: la rotella, la forza del tasto o i cursori, con la sua <code>QUANTITÀ DELLA GUIDA</code>) e la velocità: <code>VELOCITÀ (Hz)</code> libera oppure, con <code>SYNC</code>, <code>VELOCITÀ A TEMPO</code>, da 8 battute a 1/32, anche puntati e terzine, agganciata al tempo del 64-SEQ o della DAW.</p>
       <ol>
         <li>Apri <code>MOD</code>, oppure tocca la manopola o il controllo che vuoi modulare.</li>
         <li>In <code>SOURCES</code> scegli il layer (<code>L1</code>, <code>L2</code>, <code>HYB</code>) e la sorgente (per esempio <code>LFO 1</code> per un movimento ondulato).</li>
-        <li>Accendi con <code>ENABLED</code>, scegli normale o <code>BI-POLAR</code>, regola la quantità e la velocità.</li>
+        <li>Alza <code>AMOUNT</code>: <code>ENABLED</code> si accende da solo (e si spegne quando torni a zero). Scegli normale o <code>BI-POLAR</code> e regola la velocità.</li>
         <li><code>SUMMARY</code> mostra tutti i collegamenti attivi, con il nome vero di ogni comando; <code>CLEAR ALL MODS</code> li toglie tutti.</li>
       </ol>
       <p><strong>La destinazione è l'ultimo comando che tocchi:</strong> il suo nome si illumina in alto per 2 secondi quando apri <code>MOD</code> e ogni volta che cambia, e resta anche se chiudi e riapri la finestra. Con <code>MOD</code> aperta anche <code>PITCH WHEEL</code> e <code>MOD WHEEL</code> diventano destinazioni. La finestra si sposta trascinandola e resta sopra MIXER, 64-SEQ, DRUM LAB, XY e PAULI.</p>
-      <p><strong>Per imparare in fretta:</strong> una modulazione alla volta (parti da <code>CUTOFF</code> con <code>LFO 1</code>); alza <code>AMOUNT</code> da 0, piano: il 20–30% basta quasi sempre; <code>BI-POLAR</code> acceso per i movimenti che vanno e vengono; guarda la scia ciano sul comando; <code>ENABLED</code> spegne un collegamento senza perderlo.</p>
+      <p><strong>Per imparare in fretta:</strong> una modulazione alla volta (parti da <code>CUTOFF</code> con <code>LFO 1</code>); alza <code>AMOUNT</code> da 0, piano: il 20–30% basta quasi sempre; <code>BI-POLAR</code> acceso per i movimenti che vanno e vengono; guarda la scia ciano sul comando; <code>ENABLED</code> si può anche spegnere a mano, per togliere un collegamento senza perderlo.</p>
       <h3>3D Analyzer</h3>
       <p>Il display <strong>3D ANALYZER</strong> cambia vista da solo secondo il modulo che stai regolando, e funziona come superficie di controllo diretta, col mouse sul Mac e col dito su iPad e iPhone.</p>
       <table>
@@ -491,11 +492,12 @@
       </div>
       <p>Nell'<strong>Urban Drum Lab 8</strong> (8 canali, 73 controlli, Beat Roll da <code>1/8</code> a <code>1/64</code>, <code>HH CHOKE</code>, <code>MAP</code> / <code>DEL MAP</code>, <code>M</code>, <code>S</code>, <code>ARP</code> indipendente a tempo, <code>G+ACC</code>, <code>W</code> e Insert Drive) modelli ogni canale dal vivo.</p>
       <h3>Cambio preset e lucchetto del DRUM LAB</h3>
-      <p>Ogni preset porta la sua sequenza (step del 64-SEQ, banchi A–H, MIDI FEDELE) e la sua batteria. Quello che il preset non contiene si azzera: non resta niente del preset di prima.</p>
+      <p>Ogni preset porta la sua sequenza (step del 64-SEQ, banchi A–H con la loro catena, MIDI FEDELE) e la sua batteria. Quello che il preset non contiene si azzera: non resta niente del preset di prima, e la sequenza riparte dal banco A.</p>
+      <p>Un preset senza una batteria sua parte con la cassa di Urban Modulation Start in 4/4, con <code>M3</code> spento: premi <code>M3</code> e la cassa suona (col sequencer fermo, <code>M3</code> fa partire anche il PLAY). Il <strong>PAULI</strong> parte sempre spento: lo accendi tu, e con lui il suo ORBIT, se il preset lo usa.</p>
       <p>Il <strong>lucchetto del DRUM LAB</strong> decide cosa succede alla batteria quando cambi preset:</p>
       <ul>
         <li><strong>LOCK (chiuso):</strong> la batteria che stai suonando resta accesa anche cambiando preset o con INIT, con lo stesso pattern, gli stessi suoni e lo stesso volume del canale DRUM nel MIXER. Si ferma solo quando la fermi tu. È il modo per ascoltare i preset uno dopo l'altro sopra la stessa batteria.</li>
-        <li><strong>OPEN (aperto):</strong> cambiando preset la batteria si azzera e resta solo quella che il preset contiene. I preset senza batteria partono senza.</li>
+        <li><strong>OPEN (aperto):</strong> cambiando preset la batteria si azzera e resta solo quella che il preset contiene. I preset senza una batteria loro partono con la cassa di serie, con <code>M3</code> spento.</li>
         <li>Il lucchetto resta come l'hai lasciato, anche chiudendo la finestra del DRUM LAB.</li>
       </ul>
     </section>
@@ -503,13 +505,15 @@
     <section id="midi" class="doc-section">
       <h2>11. MIDI FEDELE, AUTO SOUND, campioni e tastiere</h2>
       <ul>
-        <li><strong>LOAD MIDI</strong> (oppure trascina un file .mid nel 64-SEQ) su <strong>INST 1</strong> o <strong>INST 2</strong>: la barra <strong>FEDELE</strong> suona il file com'è, con accordi, durate, velocity, pedale, pitch bend ed espressione, con precisione al campione. Gli step ne mostrano un'anteprima.</li>
+        <li><strong>LOAD MIDI</strong> (oppure trascina un file .mid nel 64-SEQ) su <strong>INST 1</strong> o <strong>INST 2</strong>: la barra <strong>FEDELE</strong> suona il file com'è, con accordi, durate, velocity, pedale, pitch bend ed espressione, con precisione al campione. Gli step ne mostrano un'anteprima. Le note sono quelle del file anche se il preset ha l'OCTAVE spostato, e partono senza <code>GLIDE</code>, esattamente all'altezza scritta.</li>
+        <li><strong>Lo strumento giusto, subito:</strong> due strumenti che con la tastiera stanno bene insieme possono stonare con un file MIDI. Per questo, quando carichi un file, lo suona lo strumento più adatto alle sue note e l'altro va a volume zero con la sua sequenza ferma (<code>M1 OFF</code> o <code>M2 OFF</code>). Come sceglie: conta quante note del file cadono dove i campioni di ogni strumento suonano bene (un'ottava intorno ai campioni, due ottave per uno strumento fatto di un campione solo; un motore di sintesi va bene su tutta la tastiera), poi dà un vantaggio allo strumento del tipo giusto (un basso per un giro di basso, uno che non è un basso per accordi e melodie) e a quello col volume più alto, che è lo strumento principale del preset. Uno strumento a volume zero non viene scelto; a parità resta la traccia dove sei. Un avviso dice chi suona e perché. Per risentire l'altro strumento rialza il suo volume e tocca <code>M1 OFF</code> / <code>M2 OFF</code>. Se i <code>KEYS</code> suonavano solo lo strumento spento, passano a quello del MIDI.</li>
+        <li><strong>Tonalità:</strong> <code>ROOT</code> e <code>SCALE</code> si prendono dal nome del file (Emin, F#m, C major...) se le note sono d'accordo, altrimenti dalla scala che contiene tutte le note del file. Servono agli step e al RIBBON in AUTO.</li>
         <li><strong>Un solo orologio:</strong> con la DAW in play, 64-SEQ e lettore seguono la sua posizione (loop, salti e cambi di tempo compresi). Con la DAW ferma partono insieme da <code>PLAY</code>. Lo swing ritarda gli step in levare.</li>
-        <li>Tocca <strong>FEDELE</strong> per passare agli step; se modifichi gli step il lettore va in pausa. <code>CLEAR</code> cancella anche il MIDI caricato sulla traccia.</li>
+        <li>Tocca <strong>FEDELE</strong> per passare agli step; se modifichi gli step il lettore va in pausa. La barra mostra <code>FEDELE ON</code> o <code>FEDELE OFF</code>: la lucina è gialla quando è acceso e fermo, verde quando suona, e la barra si riempie col colore della traccia. <code>CLEAR</code> cancella anche il MIDI caricato sulla traccia.</li>
         <li><strong>GATE e RATE con il MIDI FEDELE:</strong> su TRK 1 e TRK 2, con il GATE sotto il 100% il suono viene tagliato a tempo, con rampe morbide e senza click. Il RATE sceglie la velocità dei tagli (1/8, 1/16, 1/32...). Note e durate del file restano quelle originali. All'import il GATE torna al 99%, cioè nessun taglio.</li>
         <li><strong>Generatori:</strong> nel 64-SEQ <code>EUCLID</code>, <code>P-LOCK</code>, <code>MODULR</code> e <code>DRUM-8</code> stanno in basso accanto alle 4 macchine della batteria. Ogni GENERATE si annulla e si ripete con i tasti accanto a <code>COPY / PASTE</code>.</li>
-        <li><strong>AUTO SOUND</strong> (sotto GENERATE): all'import sceglie lo strumento adatto (basso, pad, accordi, melodia, arpeggio...). Se il nome del file è quello di uno strumento della libreria (per esempio <em>ONYX LADDER BASS.mid</em>) carica proprio quello.</li>
-        <li><strong>URBAN SAMPLE LIBRARY:</strong> 102 strumenti in 10 categorie nel database di INST 1 / INST 2 (etichette REAL REC e URBAN FORGE). Scegliendo uno strumento, la sua sequenza della raccolta <strong>URBAN MIDI 102</strong> si scrive da sola nel sequencer (INST 1 su TRACK 1, INST 2 su TRACK 2, con il suo BPM): premi PLAY per sentirla. La sequenza di prima si riprende con il tasto annulla del 64-SEQ. Con AUTO SOUND spento non succede; i tuoi preset e strumenti restano come sono.</li>
+        <li><strong>AUTO SOUND</strong> (sotto GENERATE) parte spento a ogni apertura e non si salva nel preset. <strong>Spento:</strong> scegliendo uno strumento cambia solo lo strumento, e il LOAD MIDI suona il file con gli strumenti del preset. <strong>Acceso:</strong> all'import sceglie dalla libreria lo strumento adatto (basso, pad, accordi, melodia, arpeggio...); se il nome del file è quello di uno strumento della libreria (per esempio <em>ONYX LADDER BASS.mid</em>) carica proprio quello. Lo strumento scelto parte pulito, come è stato creato: ottava 0, effetti spenti, MOD MATRIX vuota, filtro aperto.</li>
+        <li><strong>URBAN SAMPLE LIBRARY:</strong> 102 strumenti in 10 categorie nel database di INST 1 / INST 2 (etichette REAL REC e URBAN FORGE). Con AUTO SOUND acceso, scegliendo uno strumento, la sua sequenza della raccolta <strong>URBAN MIDI 102</strong> si scrive da sola nel sequencer (INST 1 su TRACK 1, INST 2 su TRACK 2; il BPM resta il tuo): premi PLAY per sentirla. La sequenza di prima si riprende con il tasto annulla del 64-SEQ. Con AUTO SOUND spento non succede; i tuoi preset e strumenti restano come sono.</li>
         <li><strong>La tastiera al punto giusto:</strong> caricando un preset o uno strumento, la tastiera si sposta da sola dove suona quello strumento: un basso in basso, un lead più in alto. Se la sposti tu, quella posizione resta per quel preset.</li>
         <li><strong>Tastiere e RIBBON:</strong> il tasto <code>URB</code> cambia tastiera a ogni tocco (CLASSIC, DARK, CYBER, URBAN, RIBBON). Il <strong>RIBBON</strong> è una striscia continua: fai scorrere il dito e suona solo le note della scala, quindi niente note sbagliate anche scorrendo liberamente. A sinistra ci sono <code>BUS</code> (tutto, oppure uno solo tra INST 1, INST 2, OSC, DRUM e PAULI), <code>KEY</code> (AUTO, C...B) e <code>SCALE</code> (AUTO, MAJOR, MINOR, DORIAN, PHRYGIAN, MAJ PENT, MIN PENT, HARM MIN, BLUES, CHROM). In AUTO tonalità e scala vengono dalla sequenza caricata.</li>
         <li><strong>Ordinare strumenti e preset:</strong> nel DATABASE di INST 1 / INST 2, come nel browser dei preset, la maniglia <strong>≡</strong> a destra di ogni riga sposta le voci. Le frecce <code>&lt;</code> <code>&gt;</code> di INST 1 / INST 2 seguono quell'ordine e restano nella sezione in cui sei.</li>
@@ -524,7 +528,7 @@
         <li><strong>Performance:</strong> <code>UNISON</code> e <code>DETUNE</code>, <code>HOLD</code>, <code>OCTAVE</code>, <code>XY</code> pad e, sul Mac, i tasti <code>DRAG MIDI</code> / <code>DRAG WAV</code> per trascinare pattern e audio direttamente nella DAW (su iPad e iPhone il sistema non permette di trascinare file fuori da un'app).</li>
       </ul>
       <h3>PAULI AETHER</h3>
-      <p>Il tasto <code>PAULI</code> apre la sua pagina, grande quanto l'app: suoni con il dito, come un theremin. <strong>Asse X</strong>: tre ottave, da Do3 a Do6 (130,8–1046,5 Hz), secondo f = 440 · 2<sup>(n − 69)/12</sup>. <strong>Asse Y</strong>: il volume cresce di circa 14 dB, con il vibrato a 5,8 Hz da ±7 a ±33 cent. La nota scivola con una costante di tempo di 29 ms. <code>FREE</code> / <code>SCALE</code> (Do minore naturale), <code>AETHER+</code> (seconda armonica in quadratura stereo), <code>SUB</code> (ottava sotto), <code>SPACE</code> (echi incrociati a 0,34 e 0,46 s), <code>TUBE</code>, <code>DRONE</code>, <code>LVL</code> fino al 150%.</p>
+      <p>Il tasto <code>PAULI</code> apre la sua pagina, grande quanto l'app: suoni con il dito, come un theremin. <strong>Asse X</strong>: tre ottave, da Do3 a Do6 (130,8–1046,5 Hz), secondo f = 440 · 2<sup>(n − 69)/12</sup>. <strong>Asse Y</strong>: il volume cresce di circa 14 dB, con il vibrato a 5,8 Hz da ±7 a ±33 cent. La nota scivola con una costante di tempo di 29 ms. <code>FREE</code> / <code>SCALE</code> (Do minore naturale), <code>AETHER+</code> (seconda armonica in quadratura stereo), <code>SUB</code> (ottava sotto), <code>SPACE</code> (echi incrociati a 0,34 e 0,46 s), <code>TUBE</code>, <code>DRONE</code>, <code>LVL</code> fino al 150%. A ogni cambio di preset il PAULI parte spento: lo accendi tu col tasto <code>PAULI</code>.</p>
       <p class="callout"><strong>Un'idea nata sul palco.</strong> Il PAULI è un'intuizione della moglie di Urbano, Roberta, in arte Sissy Belou: nei live suona con lui lo strumento vero, quello che il PAULI imita con il dito, e gli ha suggerito di portarlo anche dentro l'app. Grazie, Sissy!</p>
     </section>
 
@@ -585,7 +589,7 @@
   </main>
 
   <footer class="site-footer">
-    UrbanSynth X V3.5 • Urban Audio Music • Manuale utente ufficiale • Edizione del 19 dicembre 2026<br />
+    UrbanSynth X V3.5 • Urban Audio Music • Manuale utente ufficiale • Edizione del 21 dicembre 2026<br />
     <span class="edition">Edizione precedente: <a href="manuale-v3-5-novembre-2026-it.pdf">PDF V3.5 di novembre 2026</a></span>
   </footer>
 </body>
