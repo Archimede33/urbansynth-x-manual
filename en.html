@@ -276,7 +276,7 @@
     <div class="hero">
       <div class="hero-kicker">Urban Audio Music • Edition of 23 December 2026</div>
       <h1>UrbanSynth X V3.5 — Complete Guide</h1>
-      <p>32-voice (48 on the Mac) hybrid polyphonic synthesizer: two layers (samples and PolyBLEP oscillators), resonant 4-pole filter, Modulation Matrix, 64-step sequencer with the EXACT MIDI player, REC for your loops, Urban Drum Lab 8, URBAN MIXER, Urban Equalizer, dual FX and a preset library in 29 sections.</p>
+      <p>32-voice (48 on the Mac) hybrid polyphonic synthesizer: two layers (samples and PolyBLEP oscillators), resonant 4-pole filter, Modulation Matrix, 64-step sequencer with the EXACT MIDI player, REC for your loops and your voice, Urban Drum Lab 8, URBAN MIXER, Urban Equalizer, dual FX and a preset library in 29 sections.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="urbansynth-x-manual-en-2026-12.pdf" target="_blank" rel="noopener">Open the manual as PDF</a>
         <a class="btn-secondary" href="urbansynth-x-manual-en-2026-12.pdf" download>Download PDF</a>
@@ -316,8 +316,8 @@
         <li><strong>3-track 64-step sequencer:</strong> <em>TRK 1</em> (INST 1), <em>TRK 2</em> (INST 2) and <em>TRK 3</em> (drums), up to 8 chained banks (<code>A–H</code>, 512 steps), <code>∞ GENERATE</code>, <code>DRAG MIDI</code> / <code>DRAG WAV</code> export (<code>SHARE</code> on iPhone and iPad), and the <strong>EXACT MIDI</strong> player, which plays a MIDI file exactly as it is.</li>
         <li><strong>Urban Drum Lab 8:</strong> 8-channel drum machine (more than 700 sounds, 73 real-time controls) with the 8-fader <strong>Drum 8 Console</strong>.</li>
         <li><strong>Urban Equalizer:</strong> up to 12 bands with a tube stage, one for each of the six buses: INST 1, INST 2, OSC, DRUM, ALL and PAULI.</li>
-        <li><strong>URBAN MIXER:</strong> a fader, MUTE and SOLO for every instrument and for every player (keyboard, SEQ 1, SEQ 2, REC), plus the MASTER.</li>
-        <li><strong>REC:</strong> the recorder set in the burl walnut at the bottom of the rack: play a loop, it closes exactly on the bar, and you play on top of it.</li>
+        <li><strong>URBAN MIXER:</strong> a fader, MUTE and SOLO for every instrument and for every player (keyboard, SEQ 1, SEQ 2, REC, VOICE), plus the MASTER.</li>
+        <li><strong>REC:</strong> the recorder set in the burl walnut at the bottom of the rack: play a loop or sing, it closes exactly on the bar, and you play on top of it.</li>
         <li><strong>A preset library in 29 sections</strong>, from basses to the risers before the drop, kept in order by the browser.</li>
       </ul>
     </section>
@@ -548,7 +548,7 @@
       <p>The <code>MIXER</code> button (burl walnut column on the right, below MOD) opens the mixer in place of the rack. Every channel has a fader in dB, a VU meter, <code>M</code> (mute) and <code>S</code> (solo).</p>
       <ul>
         <li><strong>INSTRUMENTS:</strong> INST 1, INST 2, OSC (digital oscillators), PAULI and DRUM.</li>
-        <li><strong>PLAYERS:</strong> KEYBOARD (the notes you play or that arrive via MIDI), SEQ 1 and SEQ 2 (the sequencer tracks and EXACT MIDI) and REC (the recorded loop). This way you can keep the sequencer lower than what you play live, even on the same instrument.</li>
+        <li><strong>PLAYERS:</strong> KEYBOARD (the notes you play or that arrive via MIDI), SEQ 1 and SEQ 2 (the sequencer tracks and EXACT MIDI), REC (the recorded loop of notes) and VOICE (the recorded voice). This way you can keep the sequencer lower than what you play live, even on the same instrument.</li>
         <li><strong>MASTER:</strong> overall volume, before the limiter (the output stays protected even at +6 dB).</li>
         <li><strong>SOLO:</strong> you hear what is soloed as an instrument or as a player: SOLO on SEQ 1 lets you hear everything track 1 plays.</li>
         <li><strong>Faders:</strong> double click (or <kbd>Alt</kbd> + click) = 0 dB; <kbd>Shift</kbd> while dragging = fine movement; <code>RESET</code> sets everything back to 0 dB. The mouse wheel or trackpad moves a fader only with the pointer on the fader and with a deliberate movement: a light touch or inertial scrolling does not move it.</li>
@@ -558,17 +558,53 @@
 
     <section id="rec" class="doc-section">
       <h2>15. REC: the Recorder in the Burl Walnut</h2>
-      <p>At the bottom of the rack, below the console, sits the recorder: <code>REC</code>, <code>STOP</code>, <code>PLAY</code>, a display with the time, the bars and the notes you played, the button that chooses what to record, <code>QUANT</code>, <code>GRID</code>, <code>TAKE</code> and the trash can. It records what plays inside UrbanSynth X, also when you play it from an external keyboard or controller.</p>
+      <p>At the bottom of the rack, below the console, sits the recorder: <code>REC</code>, <code>STOP</code>, <code>PLAY</code>, a display with the time, the bars and what you have recorded, the button that chooses what to record, <code>QUANT</code>, <code>GRID</code>, <code>TAKE</code> and the trash can. Below them are two lanes as wide as the rack: <strong>NOTES</strong> and <strong>VOICE</strong>. It records what plays inside UrbanSynth X, also when you play it from an external keyboard or controller, and it records your voice.</p>
       <ol>
         <li><strong>Record:</strong> press <code>REC</code>: the display counts 4 3 2 1 and recording starts on zero. If the music is already running, the count ends right on the bar. Up to 32 bars.</li>
         <li><strong>The count-in:</strong> tap the yellow plate in the display to choose 1, 2, 3 or 4 bars. With <code>NO COUNT</code>, recording starts with your first note, or on the bar if the music is already running.</li>
-        <li><strong>What you record:</strong> the button with three lights goes through <code>ALL</code>, <code>INST 1</code>, <code>INST 2</code> and <code>OSC</code>. You can change it afterwards too: the notes stay, only the instrument playing them changes. If the one you chose is off, the display tells you.</li>
+        <li><strong>What you record:</strong> the button with the lights goes through <code>ALL</code>, <code>INST 1</code>, <code>INST 2</code>, <code>OSC</code> and the voice, the pink microphone. Hold it down to go back by one. With notes you can change it afterwards too: they stay, only the instrument playing them changes. If the one you chose is off, the display tells you.</li>
         <li><strong>Close the loop:</strong> press <code>PLAY</code> and the loop comes back at once, without a gap, while you keep playing on top of it; press <code>STOP</code> and it stops. Either way, the loop closes exactly on the bar.</li>
         <li><strong>In time, or as you played it:</strong> <code>QUANT</code> puts the notes on the <code>GRID</code> (from 1/4 to 1/32, triplets included); one more tap and it becomes <code>FREE</code>: they stay where you played them. You can change it afterwards too, on the same loop.</li>
         <li><strong>Play on top:</strong> choose another preset and the loop goes on with its own sound and its own tempo. Press <code>PLAY SEQ</code> and the new music comes in on time, as the loop comes around.</li>
       </ol>
-      <p><strong>TAKE: your recordings.</strong> The <code>TAKE</code> button opens the list: tap the name to use one, the triangle to hear it. <code>INST 1</code> and <code>INST 2</code> load it as an instrument; on the Mac <code>DRAG</code> takes it into your DAW, already the right length and at the level you hear; on iPhone and iPad you send it with <code>SHARE</code>; the trash can deletes it. They are 24-bit WAV files. On the Mac they are in Documents, in the folder <em>Urban Audio Music / UrbanSynth X / REC</em> (<code>FOLDER</code> button).</p>
-      <p>In the MIXER the <strong>REC</strong> channel sets the volume of the loop, with <code>M</code> and <code>S</code>. The REC buttons can be mapped to your controller with <code>MIDI MAP</code>.</p>
+      <p><strong>TAKE: your recordings.</strong> The <code>TAKE</code> button opens the list: tap the name to use one, the triangle to hear it. Voices carry the pink microphone. <code>INST 1</code> and <code>INST 2</code> load it as an instrument; on the Mac <code>DRAG</code> takes it into your DAW, already the right length and at the level you hear; on iPhone and iPad you send it with <code>SHARE</code>; the trash can deletes it. They are 24-bit WAV files. On the Mac they are in Documents, in the folder <em>Urban Audio Music / UrbanSynth X / REC</em> (<code>FOLDER</code> button).</p>
+      <h3>The Two Lanes: NOTES and VOICE</h3>
+      <ul>
+        <li><strong>On and off:</strong> the button on the left turns the lane on and off. A lane that is off keeps running in silence: turn it back on and it is already in time. If the voice is running but you cannot hear it, tap <code>VOICE</code>: it was off. This also happens when you listen to a recording from the TAKE list, which plays on its own. Tapping an empty lane means “record here”.</li>
+        <li><strong>The arrows</strong> bring the previous or the next recording back into the lane, and never delete anything. The trash can asks before it acts.</li>
+        <li><strong>Just one part:</strong> while it plays, tap <code>IN</code> where you want it to start and <code>OUT</code> where you want it to end: only that part loops, always the right length. <code>EXIT</code> goes back to the whole loop, at the point where it would have been. You can also drag across the wave. <code>KEEP</code> turns the part into a new recording, and the whole one stays.</li>
+        <li><strong>In the MIXER</strong> the <strong>REC</strong> channel is for the notes and the <strong>VOICE</strong> channel is for the voice: level, <code>M</code> and <code>S</code> for each. The REC buttons can be mapped to your controller with <code>MIDI MAP</code>.</li>
+      </ul>
+
+      <h3>The Voice</h3>
+      <ol>
+        <li><strong>Choose the voice:</strong> tap the <code>VOICE</code> lane. The first time, the app asks for permission to use the microphone. From then on it stays ready while the app is open, so <code>REC</code> starts right away; the app records only when you press <code>REC</code>.</li>
+        <li><strong>Sing:</strong> press <code>REC</code>, the display counts 4 3 2 1 and on zero you sing. <code>PLAY</code> closes on the bar and the voice loops at once, in time with the notes. It works just as well for a clap, a percussion hit or an instrument in front of the microphone.</li>
+        <li><strong>The right level</strong> is found for you, close to the microphone or far from it. The delay of the headphones and of the microphone is removed for you too. If you like, move the voice by dragging the wave in the display, one millisecond at a time.</li>
+        <li><strong>With headphones or without:</strong> on iPhone and iPad, without headphones, the music goes silent while you sing, so the microphone picks up only your voice. The count stays in the display, and at the end everything comes back together, already in time. With headphones the music never stops.</li>
+        <li><strong>If you change the BPM</strong> the voice changes tempo together with the music, and stays at the same pitch.</li>
+      </ol>
+
+      <h3>VOLUME, and One Knob with Four Effects</h3>
+      <p>With the voice chosen, two knobs take the place of <code>QUANT</code> and <code>GRID</code>. <code>VOLUME</code> is the same control as the VOICE channel in the MIXER. The other one holds four effects: a tap moves to the next, turning it decides how much. You can use them all together, and the recorded file always stays as it was.</p>
+      <ul>
+        <li><strong>REVERB:</strong> a large, smooth hall. The dry voice does not change, the hall is only added to it.</li>
+        <li><strong>ECHO:</strong> always in time with the music: 1/16, 1/8, 1/4, 1/2 or one bar. Read the time in the center of the knob; within each time, the further you turn, the more you get.</li>
+        <li><strong>DOUBLE:</strong> four voices, slightly shifted, around your own.</li>
+        <li><strong>CLEAN:</strong> removes the noise of the room. In the seconds before the bar the plug-in listens to the empty room, and then takes out exactly that noise, as much as you want and whenever you want.</li>
+      </ul>
+
+      <h3>Cue: Listen First in Your Headphones, for Playing Live</h3>
+      <p>In the app every lane has a headphones button. You need a DJ splitter cable: the <strong>left</strong> side goes to the mixer and the speakers, the <strong>right</strong> side to your headphones. The first time, the display asks you about it: press <code>TURN ON</code>.</p>
+      <ul>
+        <li><strong>ONLY YOU:</strong> you hear what you record only in your headphones, with the music underneath. Clean it, add the effects, choose the right part.</li>
+        <li><strong>COMING IN:</strong> tap the headphones again and the lane comes in for everyone on the bar, in time. One more tap and it is only yours again.</li>
+        <li>On the NOTES lane it is the recording that stays in your headphones: what you play live on the keyboard is heard by everyone.</li>
+        <li>Only you hear the metronome click. Hold the headphones button down to turn the splitter off, and the outputs go back to stereo.</li>
+      </ul>
+
+      <h3>The Voice in Your DAW</h3>
+      <p>As AU and VST3 the voice comes from a track, through the sidechain input of the plug-in. In Ableton Live: the small triangle in the title bar of the plug-in, <em>Sidechain</em>, and the voice track in <em>Audio From</em>. In Logic Pro: <em>Side Chain</em>, at the top right of the plug-in window. Until the voice arrives, the lane tells you where to connect it.</p>
     </section>
 
     <section id="midimap" class="doc-section">

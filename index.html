@@ -276,7 +276,7 @@
     <div class="hero">
       <div class="hero-kicker">Urban Audio Music • Edizione del 23 dicembre 2026</div>
       <h1>UrbanSynth X V3.5 — Guida completa</h1>
-      <p>Sintetizzatore ibrido polifonico a 32 voci (48 sul Mac): due layer (campioni e oscillatori PolyBLEP), filtro risonante a 4 poli, Modulation Matrix, sequencer a 64 step con il lettore MIDI FEDELE, REC per i tuoi giri, Urban Drum Lab 8, URBAN MIXER, Urban Equalizer, doppio FX e una libreria di preset in 29 sezioni.</p>
+      <p>Sintetizzatore ibrido polifonico a 32 voci (48 sul Mac): due layer (campioni e oscillatori PolyBLEP), filtro risonante a 4 poli, Modulation Matrix, sequencer a 64 step con il lettore MIDI FEDELE, REC per i tuoi giri e per la tua voce, Urban Drum Lab 8, URBAN MIXER, Urban Equalizer, doppio FX e una libreria di preset in 29 sezioni.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="urbansynth-x-manuale-it-2026-12.pdf" target="_blank" rel="noopener">Apri il manuale in PDF</a>
         <a class="btn-secondary" href="urbansynth-x-manuale-it-2026-12.pdf" download>Scarica il PDF</a>
@@ -316,8 +316,8 @@
         <li><strong>Sequencer a 64 step su 3 tracce:</strong> <em>TRK 1</em> (INST 1), <em>TRK 2</em> (INST 2) e <em>TRK 3</em> (batteria), fino a 8 banchi concatenati (<code>A–H</code>, 512 step), <code>∞ GENERATE</code>, esportazione <code>DRAG MIDI</code> / <code>DRAG WAV</code> (<code>SHARE</code> su iPhone e iPad) e il lettore <strong>MIDI FEDELE</strong>, che suona un file MIDI esattamente com'è.</li>
         <li><strong>Urban Drum Lab 8:</strong> batteria a 8 canali (più di 700 suoni, 73 controlli in tempo reale) con la <strong>Drum 8 Console</strong> a 8 fader.</li>
         <li><strong>Urban Equalizer:</strong> fino a 12 bande con stadio valvolare, uno per ognuno dei sei bus: INST 1, INST 2, OSC, DRUM, ALL e PAULI.</li>
-        <li><strong>URBAN MIXER:</strong> un fader, MUTE e SOLO per ogni strumento e per chi suona (tastiera, SEQ 1, SEQ 2, REC), più il MASTER.</li>
-        <li><strong>REC:</strong> il registratore nella radica, in fondo al rack: suoni un giro, si chiude preciso sulla battuta e ci suoni sopra.</li>
+        <li><strong>URBAN MIXER:</strong> un fader, MUTE e SOLO per ogni strumento e per chi suona (tastiera, SEQ 1, SEQ 2, REC, VOCE), più il MASTER.</li>
+        <li><strong>REC:</strong> il registratore nella radica, in fondo al rack: suoni un giro o canti, si chiude preciso sulla battuta e ci suoni sopra.</li>
         <li><strong>Libreria dei preset in 29 sezioni</strong>, dai bassi alle salite prima del drop, con il browser che le tiene in ordine.</li>
       </ul>
     </section>
@@ -548,7 +548,7 @@
       <p>Il tasto <code>MIXER</code> (colonna in radica a destra, sotto MOD) apre il mixer al posto del rack. Ogni canale ha un fader in dB, il VU, <code>M</code> (mute) e <code>S</code> (solo).</p>
       <ul>
         <li><strong>STRUMENTI:</strong> INST 1, INST 2, OSC (oscillatori digitali), PAULI e DRUM.</li>
-        <li><strong>CHI SUONA:</strong> TASTIERA (le note che suoni tu o che arrivano via MIDI), SEQ 1 e SEQ 2 (le tracce del sequencer e il MIDI FEDELE) e REC (il giro registrato). Così puoi tenere il sequencer più basso di quello che suoni dal vivo, anche sullo stesso strumento.</li>
+        <li><strong>CHI SUONA:</strong> TASTIERA (le note che suoni tu o che arrivano via MIDI), SEQ 1 e SEQ 2 (le tracce del sequencer e il MIDI FEDELE), REC (il giro di note registrato) e VOCE (la voce registrata). Così puoi tenere il sequencer più basso di quello che suoni dal vivo, anche sullo stesso strumento.</li>
         <li><strong>MASTER:</strong> volume generale, prima del limiter (anche a +6 dB l'uscita resta protetta).</li>
         <li><strong>SOLO:</strong> si sente ciò che è in SOLO come strumento oppure come "chi suona": SOLO su SEQ 1 fa sentire tutto quello che suona la traccia 1.</li>
         <li><strong>Fader:</strong> doppio clic (o <kbd>Alt</kbd> + clic) = 0 dB; <kbd>Shift</kbd> mentre trascini = movimento fine; <code>RESET</code> riporta tutto a 0 dB. La rotella del mouse o il trackpad muovono un fader solo con la freccia sopra il fader e con un movimento deciso: un tocco leggero o lo scorrimento per inerzia non lo spostano.</li>
@@ -558,17 +558,53 @@
 
     <section id="rec" class="doc-section">
       <h2>15. REC: il registratore nella radica</h2>
-      <p>In fondo al rack, sotto la console, c'è il registratore: <code>REC</code>, <code>STOP</code>, <code>PLAY</code>, uno schermo con il tempo, le battute e le note suonate, il tasto che sceglie che cosa registrare, <code>QUANT</code>, <code>GRIGLIA</code>, <code>TAKE</code> e il cestino. Registra quello che suona dentro UrbanSynth X, anche quando lo suoni da una tastiera o da un controller esterno.</p>
+      <p>In fondo al rack, sotto la console, c'è il registratore: <code>REC</code>, <code>STOP</code>, <code>PLAY</code>, uno schermo con il tempo, le battute e quello che hai registrato, il tasto che sceglie che cosa registrare, <code>QUANT</code>, <code>GRIGLIA</code>, <code>TAKE</code> e il cestino. Sotto ci sono due corsie larghe quanto il rack: <strong>NOTE</strong> e <strong>VOCE</strong>. Registra quello che suona dentro UrbanSynth X, anche quando lo suoni da una tastiera o da un controller esterno, e registra la tua voce.</p>
       <ol>
         <li><strong>Registra:</strong> premi <code>REC</code>: lo schermo conta 4 3 2 1 e allo zero parte la registrazione. Se la musica sta già andando, il conto finisce sulla battuta giusta. Fino a 32 battute.</li>
         <li><strong>Il conto:</strong> tocca la targhetta gialla nello schermo per scegliere 1, 2, 3 o 4 battute. Con <code>SENZA CONTO</code> la registrazione parte con la tua prima nota, o alla battuta se la musica sta già andando.</li>
-        <li><strong>Che cosa registri:</strong> il tasto con le tre luci passa da <code>TUTTO</code> a <code>INST 1</code>, <code>INST 2</code> e <code>OSC</code>. Lo puoi cambiare anche dopo: le note restano, cambia chi le suona. Se la voce scelta è spenta, lo schermo te lo scrive.</li>
+        <li><strong>Che cosa registri:</strong> il tasto con le luci passa da <code>TUTTO</code> a <code>INST 1</code>, <code>INST 2</code>, <code>OSC</code> e alla voce, il microfono rosa. Tenendolo premuto torna indietro di uno. Le note le puoi cambiare anche dopo: restano, cambia chi le suona. Se lo strumento scelto è spento, lo schermo te lo scrive.</li>
         <li><strong>Chiudi il giro:</strong> premi <code>PLAY</code> e il giro riparte subito, senza buchi, mentre continui a suonarci sopra; premi <code>STOP</code> e si ferma. In tutti e due i casi il giro si chiude preciso sulla battuta.</li>
         <li><strong>A tempo o come l'hai suonato:</strong> <code>QUANT</code> mette le note sulla <code>GRIGLIA</code> (da 1/4 a 1/32, terzine comprese); un altro tocco e diventa <code>FREE</code>: restano dove le hai suonate. Lo puoi cambiare anche dopo, sullo stesso giro.</li>
         <li><strong>Suonaci sopra:</strong> scegli un altro preset e il giro va avanti con il suo suono e il suo tempo. Premi <code>PLAY SEQ</code> e la musica nuova entra a tempo, sulla ripresa del giro.</li>
       </ol>
-      <p><strong>TAKE: le tue registrazioni.</strong> Il tasto <code>TAKE</code> apre l'elenco: tocca il nome per usarla, il triangolo per ascoltarla. <code>INST 1</code> e <code>INST 2</code> la caricano come strumento; sul Mac <code>DRAG</code> la trascina nella DAW, già lunga giusta e al volume che senti; su iPhone e iPad la mandi con <code>SHARE</code>; il cestino la elimina. Sono file WAV a 24 bit. Sul Mac stanno in Documenti, nella cartella <em>Urban Audio Music / UrbanSynth X / REC</em> (tasto <code>CARTELLA</code>).</p>
-      <p>Nel MIXER il canale <strong>REC</strong> regola il volume del giro, con <code>M</code> e <code>S</code>. I tasti del REC si collegano al controller con <code>MIDI MAP</code>.</p>
+      <p><strong>TAKE: le tue registrazioni.</strong> Il tasto <code>TAKE</code> apre l'elenco: tocca il nome per usarla, il triangolo per ascoltarla. Le voci hanno il microfono rosa. <code>INST 1</code> e <code>INST 2</code> la caricano come strumento; sul Mac <code>DRAG</code> la trascina nella DAW, già lunga giusta e al volume che senti; su iPhone e iPad la mandi con <code>SHARE</code>; il cestino la elimina. Sono file WAV a 24 bit. Sul Mac stanno in Documenti, nella cartella <em>Urban Audio Music / UrbanSynth X / REC</em> (tasto <code>CARTELLA</code>).</p>
+      <h3>Le due corsie: NOTE e VOCE</h3>
+      <ul>
+        <li><strong>Accese e spente:</strong> il tasto a sinistra accende e spegne la corsia. Una corsia spenta va avanti in silenzio: quando la riaccendi è già a tempo. Se la voce gira ma non la senti, tocca <code>VOCE</code>: era spenta. Succede anche quando ascolti una registrazione dall'elenco TAKE, che suona da sola. Una corsia vuota, toccata, vuol dire «registro qui».</li>
+        <li><strong>Le frecce</strong> riportano nella corsia la registrazione di prima o quella dopo, senza cancellare niente. Il cestino chiede conferma.</li>
+        <li><strong>Un pezzo solo:</strong> mentre suona, tocca <code>IN</code> dove vuoi che cominci e <code>OUT</code> dove vuoi che finisca: gira solo quella parte, sempre lunga giusta. <code>ESCI</code> torna al giro intero, al punto dove sarebbe stato. Puoi anche sceglierla trascinando sull'onda. <code>TIENI</code> ne fa una registrazione nuova, e quella intera resta.</li>
+        <li><strong>Nel MIXER</strong> il canale <strong>REC</strong> è quello delle note e il canale <strong>VOCE</strong> quello della voce: volume, <code>M</code> e <code>S</code> per ognuno. I tasti del REC si collegano al controller con <code>MIDI MAP</code>.</li>
+      </ul>
+
+      <h3>La voce</h3>
+      <ol>
+        <li><strong>Scegli la voce:</strong> tocca la corsia <code>VOCE</code>. Nell'app la prima volta ti viene chiesto il permesso per il microfono. Da lì in poi resta pronto mentre l'app è aperta, così <code>REC</code> parte subito; si registra solo quando premi <code>REC</code>.</li>
+        <li><strong>Canta:</strong> premi <code>REC</code>, lo schermo conta 4 3 2 1 e allo zero canti. <code>PLAY</code> chiude sulla battuta, e la voce gira subito, a tempo con le note. Vale anche per un clap, una percussione, uno strumento davanti al microfono.</li>
+        <li><strong>Il volume giusto</strong> lo trova da sola, vicino o lontano dal microfono. Il ritardo delle cuffie e del microfono si toglie da solo. Se vuoi, sposti la voce trascinando l'onda nello schermo, un millesimo di secondo alla volta.</li>
+        <li><strong>Con le cuffie o senza:</strong> su iPhone e iPad, senza cuffie, la musica tace mentre canti, così il microfono prende solo la tua voce. Il conto resta sullo schermo e alla fine torna tutto insieme, già a tempo. Con le cuffie la musica non si ferma mai.</li>
+        <li><strong>Se cambi i BPM</strong> la voce cambia tempo insieme alla musica, e resta della stessa altezza.</li>
+      </ol>
+
+      <h3>VOLUME, e una manopola con quattro effetti</h3>
+      <p>Con la voce scelta, al posto di <code>QUANT</code> e <code>GRIGLIA</code> ci sono due manopole. <code>VOLUME</code> è lo stesso comando del canale VOCE nel MIXER. L'altra ha quattro effetti: un tocco passa al prossimo, girarla decide quanto. Si possono usare tutti insieme, e il file registrato resta sempre com'era.</p>
+      <ul>
+        <li><strong>RIVERBERO:</strong> una sala grande e liscia. La voce asciutta non cambia, si aggiunge soltanto.</li>
+        <li><strong>ECO:</strong> sempre a tempo con la musica: 1/16, 1/8, 1/4, 1/2 o una battuta. Il tempo si legge al centro della manopola; dentro ogni tempo, più giri e più ce n'è.</li>
+        <li><strong>DOPPIA:</strong> quattro voci appena spostate intorno alla tua.</li>
+        <li><strong>PULIZIA:</strong> toglie il rumore della stanza. Nei secondi prima della battuta il plugin ascolta la stanza vuota, e poi toglie proprio quel rumore, quanto vuoi e quando vuoi.</li>
+      </ul>
+
+      <h3>Pre-ascolto in cuffia, per suonare dal vivo</h3>
+      <p>Nell'app ogni corsia ha un tasto con le cuffie. Serve il cavetto sdoppiatore dei DJ: la <strong>sinistra</strong> va al mixer e alle casse, la <strong>destra</strong> alle tue cuffie. La prima volta lo schermo te lo chiede: premi <code>ACCENDI</code>.</p>
+      <ul>
+        <li><strong>SOLO TU:</strong> quello che registri lo senti solo in cuffia, con la musica sotto. Lo pulisci, metti gli effetti, scegli il pezzo giusto.</li>
+        <li><strong>ENTRA:</strong> tocchi di nuovo le cuffie e la corsia entra per tutti sulla battuta, a tempo. Con un altro tocco torna solo tua.</li>
+        <li>Sulla corsia NOTE resta in cuffia la registrazione: quello che suoni dal vivo sulla tastiera lo sentono tutti.</li>
+        <li>Il click del metronomo lo senti solo tu. Tenendo premute le cuffie spegni lo sdoppiatore, e le uscite tornano in stereo.</li>
+      </ul>
+
+      <h3>La voce nella DAW</h3>
+      <p>Come AU e VST3 la voce arriva da una traccia, attraverso l'ingresso sidechain del plugin. In Ableton Live: il triangolino nel titolo del plugin, <em>Sidechain</em>, e in <em>Audio From</em> la traccia della voce. In Logic Pro: <em>Side Chain</em>, in alto a destra nella finestra del plugin. Finché la voce non arriva, la corsia ti scrive dove si collega.</p>
     </section>
 
     <section id="midimap" class="doc-section">
